@@ -475,6 +475,9 @@ export default function Home() {
           Devis personnalisé, établi à partir de votre demande et d&apos;un premier échange.
           Référencement réservé aux sites réalisés ou hébergés par capsule corp ; la reprise d&apos;un site existant fait l&apos;objet d&apos;un devis séparé.
           Engagement de {COMMITMENT_MONTHS} mois, la durée du plan d&apos;action de l&apos;audit, puis résiliable chaque mois.
+          <p className="powered">
+            powered by <a href="https://capsulecorp.be">capsule corp</a>
+          </p>
         </div>
       </footer>
       <ScrollBuild />

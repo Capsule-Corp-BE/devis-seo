@@ -230,6 +230,10 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .final .actions{display:flex;flex-wrap:wrap;gap:.7rem}
 
 footer{padding-block:3rem;color:var(--ink-2);font:400 .78rem/1.6 var(--font-mono);border-top:1px solid var(--ink);margin-top:3rem}
+footer .powered{margin:1.4rem 0 0;padding-top:1rem;border-top:1px solid var(--grid);color:var(--ink-2);letter-spacing:.04em}
+footer .powered a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px;padding-block:.3rem;display:inline-block}
+footer .powered a:hover{color:var(--orange-ink)}
+footer .powered a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 
 @media (max-width:900px){
   .serp-grid,.config,.promise{grid-template-columns:1fr}
