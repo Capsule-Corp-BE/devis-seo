@@ -6,7 +6,13 @@ import { expect, test, type Page } from '@playwright/test';
 const OUTBOX = path.join(process.cwd(), 'mail-outbox');
 const outboxFiles = async () => (await readdir(OUTBOX).catch(() => [])).sort();
 
-const form = (page: Page) => page.locator('#demande form');
+const form = (page: Page) => page.getByRole('dialog').locator('form');
+/** Le bouton du haut de page ouvre la modale du formulaire. */
+async function openForm(page: Page) {
+  await page.goto('/');
+  await page.locator('.hero-actions').getByRole('link', { name: 'décrire mon besoin' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+}
 const next = (page: Page) => form(page).getByRole('button', { name: 'suivant' }).click();
 const pick = (page: Page, question: string | RegExp, answer: string | RegExp) =>
   form(page).getByRole('group', { name: question }).getByRole('radio', { name: answer }).check();
@@ -15,7 +21,7 @@ const tick = (page: Page, question: string | RegExp, answer: string | RegExp) =>
 const stepTitle = (page: Page) => form(page).getByRole('heading', { level: 3 });
 
 test('un visiteur décrit son besoin étape par étape et envoie sa demande', async ({ page }) => {
-  await page.goto('/#demande');
+  await openForm(page);
 
   // 1. Site fait ailleurs : la condition d'accès s'affiche.
   await expect(stepTitle(page)).toHaveText('Votre site');
@@ -67,8 +73,7 @@ test('un visiteur décrit son besoin étape par étape et envoie sa demande', as
 
   // 9. Coordonnées, avec le récapitulatif de ce qui sera envoyé.
   await expect(stepTitle(page)).toHaveText('Vos coordonnées');
-  await expect(page.locator('#demande')).not.toContainText('€');
-  await expect(page.locator('#demande pre')).toHaveCount(0);
+  await expect(page.getByRole('dialog')).not.toContainText('€');
   const before = await outboxFiles();
 
   await form(page).getByLabel('Nom et prénom').fill('Marie Dupont');
@@ -91,7 +96,7 @@ test('un visiteur décrit son besoin étape par étape et envoie sa demande', as
 });
 
 test("une étape incomplète bloque le passage et signale la réponse manquante", async ({ page }) => {
-  await page.goto('/#demande');
+  await openForm(page);
   await next(page);
   await expect(page.locator('#form-status')).toContainText('Quelques réponses manquent');
   await expect(form(page)).toContainText('Indiquez qui a réalisé votre site.');
@@ -105,4 +110,19 @@ test("une étape incomplète bloque le passage et signale la réponse manquante"
   // Retour arrière : les réponses sont conservées.
   await form(page).getByRole('button', { name: 'précédent' }).click();
   await expect(form(page).getByRole('radio', { name: 'Site vitrine' })).toBeChecked();
+});
+
+test('Échap ferme la modale sans perdre les réponses, et le focus revient au bouton', async ({ page }) => {
+  await page.goto('/');
+  const trigger = page.locator('#demande').getByRole('button', { name: 'décrire mon besoin' });
+  await trigger.click();
+  await expect(stepTitle(page)).toBeFocused();
+  await pick(page, /Qui a réalisé votre site/, /^capsule corp/);
+
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(trigger).toBeFocused();
+
+  await trigger.click();
+  await expect(form(page).getByRole('radio', { name: /^capsule corp/ })).toBeChecked();
 });

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import {
   asksTranslation,
   AUDIENCES,
@@ -56,7 +56,10 @@ function ErrorText({ id, error }: { id: string; error?: string }) {
   ) : null;
 }
 
-/** Choix unique ou multiple, présentés en cartes. */
+/**
+ * Choix unique ou multiple. Réponses courtes : pastilles côte à côte.
+ * Réponses avec une explication : liste de boutons radio ou de cases.
+ */
 function Options({
   name,
   legend,
@@ -90,14 +93,14 @@ function Options({
           {help}
         </p>
       ) : null}
-      <div className="choices">
+      <div className={options.some((o) => o.hint) ? 'opt-list' : 'pills'}>
         {options.map((o) => {
           const checked = multiple ? (value as readonly string[]).includes(o.value) : value === o.value;
           return (
-            <label className="choice" key={o.value}>
+            <label className="opt-item" key={o.value}>
               <input type={multiple ? 'checkbox' : 'radio'} name={name} value={o.value} checked={checked} onChange={() => onChange(o.value)} />
-              <span className="box">
-                <b>{o.label}</b>
+              <span>
+                {o.label}
                 {o.hint ? <small>{o.hint}</small> : null}
               </span>
             </label>
@@ -168,7 +171,7 @@ function TextField({
 
 // ── Formulaire ────────────────────────────────────────────────────────────────
 
-export function NeedsForm() {
+function NeedsForm({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [step, setStep] = useState(0);
   const [needs, setNeeds] = useState<Needs>(emptyNeeds);
   const [contact, setContact] = useState<ContactDraft>({ name: '', company: '', email: '', phone: '', message: '', consent: false });
@@ -176,15 +179,15 @@ export function NeedsForm() {
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const titleRef = useRef<HTMLHeadingElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
-  const moved = useRef(false);
 
-  // À chaque changement d'étape : la nouvelle étape s'affiche en haut et son titre reçoit le focus.
+  // À l'ouverture et à chaque changement d'étape : on repart du haut et le titre de l'étape reçoit le focus.
   useEffect(() => {
-    if (!moved.current) return;
-    formRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-    titleRef.current?.focus({ preventScroll: true });
-  }, [step]);
+    if (!open) return;
+    bodyRef.current?.scrollTo({ top: 0 });
+    titleRef.current?.focus();
+  }, [open, step]);
 
   const set = <K extends NeedsField>(key: K, value: Needs[K]) => {
     setNeeds((n) => ({ ...n, [key]: value }));
@@ -205,7 +208,6 @@ export function NeedsForm() {
   }
 
   function goTo(i: number) {
-    moved.current = true;
     setStep(i);
     setStatus({ kind: 'idle' });
   }
@@ -269,6 +271,11 @@ export function NeedsForm() {
       <div className="done" ref={doneRef} tabIndex={-1} role="status">
         <h3>Demande envoyée. Merci !</h3>
         <p>Nous étudions votre besoin et revenons vers vous sous deux jours ouvrables avec un devis personnalisé et une date pour l&apos;audit de votre site.</p>
+        <div>
+          <button className="btn" type="button" onClick={onClose}>
+            fermer
+          </button>
+        </div>
       </div>
     );
   }
@@ -475,28 +482,35 @@ export function NeedsForm() {
   };
 
   return (
-    <div className="request single">
-      <form className="form wizard" ref={formRef} onSubmit={onSubmit} noValidate aria-describedby="form-status" data-reveal="wipe">
-        <div className="wizard-head">
+    <form className="wizard" ref={formRef} onSubmit={onSubmit} noValidate aria-describedby="form-status">
+      <div className="wizard-head">
+        <div className="wizard-top">
           <p className="wizard-count">
             Étape {step + 1} sur {STEPS.length}
           </p>
-          <div className="wizard-bar" aria-hidden="true">
-            <span style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
-          </div>
-          <h3 ref={titleRef} tabIndex={-1}>
-            {current.title}
-          </h3>
+          <button className="wizard-close" type="button" onClick={onClose} aria-label="Fermer (vos réponses sont gardées)">
+            <span aria-hidden="true">×</span>
+          </button>
         </div>
+        {/* Seul style en ligne autorisé : une propriété personnalisée calculée. */}
+        <div className="wizard-bar" aria-hidden="true" style={{ '--progress': `${((step + 1) / STEPS.length) * 100}%` } as CSSProperties}>
+          <span />
+        </div>
+        <h3 id="needs-step-title" ref={titleRef} tabIndex={-1}>
+          {current.title}
+        </h3>
+      </div>
 
-        <div className="wizard-body">{body[current.id]}</div>
+      <div className="wizard-body" ref={bodyRef}>
+        {body[current.id]}
 
         <div className="hp" aria-hidden="true">
           <label htmlFor="company_url">Ne pas remplir</label>
           <input id="company_url" name="company_url" type="text" tabIndex={-1} autoComplete="off" />
         </div>
+      </div>
 
-        <div className="form-actions">
+      <div className="wizard-foot">
           {step > 0 ? (
             <button className="btn-ghost" type="button" onClick={() => goTo(step - 1)} disabled={sending}>
               précédent
@@ -505,11 +519,52 @@ export function NeedsForm() {
           <button className="btn" type="submit" disabled={sending}>
             {step < LAST ? 'suivant' : sending ? 'envoi en cours…' : 'envoyer ma demande'}
           </button>
-          <p id="form-status" className={status.kind === 'error' ? 'form-status err' : 'form-status'} role={status.kind === 'error' ? 'alert' : undefined} aria-live="polite">
-            {status.kind === 'error' ? status.message : sending ? 'Envoi de votre demande…' : ''}
-          </p>
-        </div>
-      </form>
-    </div>
+        <p id="form-status" className={status.kind === 'error' ? 'form-status err' : 'form-status'} role={status.kind === 'error' ? 'alert' : undefined} aria-live="polite">
+          {status.kind === 'error' ? status.message : sending ? 'Envoi de votre demande…' : ''}
+        </p>
+      </div>
+    </form>
+  );
+}
+
+/**
+ * Bouton « décrire mon besoin » et formulaire dans une modale (<dialog> natif :
+ * focus piégé, Échap pour fermer, focus rendu au bouton d'origine).
+ * Les liens « #demande » de la page ouvrent aussi la modale.
+ * Fermer ne perd rien : les réponses restent en mémoire jusqu'au rechargement.
+ */
+export function NeedsDialog() {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+
+  const show = () => {
+    if (!ref.current?.open) ref.current?.showModal();
+    setOpen(true);
+  };
+  const close = () => ref.current?.close();
+
+  useEffect(() => {
+    const onClick = (ev: MouseEvent) => {
+      const a = (ev.target as Element | null)?.closest?.('a[href="#demande"]');
+      if (!a) return;
+      ev.preventDefault();
+      show();
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
+
+  return (
+    <>
+      <button className="btn" type="button" onClick={show} aria-haspopup="dialog">
+        décrire mon besoin
+      </button>
+      <dialog className="needs-dialog" ref={ref} aria-labelledby="needs-dialog-title needs-step-title" onClose={() => setOpen(false)}>
+        <h2 id="needs-dialog-title" className="sr-only">
+          Décrire votre besoin
+        </h2>
+        <NeedsForm open={open} onClose={close} />
+      </dialog>
+    </>
   );
 }

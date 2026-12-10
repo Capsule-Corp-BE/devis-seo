@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { Fold } from '@/components/fold';
-import { NeedsForm } from '@/components/needs-form';
+import { NeedsDialog } from '@/components/needs-form';
 import { delay, Hl, SectionLabel, SkewTitle } from '@/components/reveal';
 import { ScrollBuild } from '@/components/scroll-build';
 
@@ -393,7 +393,10 @@ export default function Home() {
                 Quelques questions sur votre activité, vos clients et vos objectifs, en cinq minutes environ. Vous ne savez pas répondre ? Choisissez
                 « conseillez-moi » ou laissez vide : c&apos;est notre travail.
               </p>
-              <NeedsForm />
+              <div className="needs-cta" data-reveal="fade">
+                <NeedsDialog />
+                <span className="help">9 étapes courtes · vos réponses sont gardées si vous fermez la fenêtre</span>
+              </div>
             </div>
           </section>
 
