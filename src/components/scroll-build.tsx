@@ -45,6 +45,11 @@ export function ScrollBuild() {
       const target = id && id.length > 1 ? document.querySelector(id) : null;
       if (target) target.querySelectorAll('[data-reveal]').forEach(show);
     };
+    // Un bloc replié qu'on ouvre montre son contenu tout de suite, sans attendre un défilement.
+    const onToggle = (ev: Event) => {
+      const d = ev.target as HTMLDetailsElement;
+      if (d.open) d.querySelectorAll('[data-reveal]').forEach(show);
+    };
     const revealAll = () => document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('shown'));
     const stop = () => {
       window.removeEventListener('scroll', onScroll);
@@ -54,6 +59,7 @@ export function ScrollBuild() {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     document.addEventListener('click', onClick);
+    document.addEventListener('toggle', onToggle, true);
     window.addEventListener('beforeprint', revealAll);
     // Deux images plus tard, pour que l'état de départ soit peint avant l'animation.
     const raf = requestAnimationFrame(() => requestAnimationFrame(check));
@@ -61,6 +67,7 @@ export function ScrollBuild() {
       cancelAnimationFrame(raf);
       stop();
       document.removeEventListener('click', onClick);
+      document.removeEventListener('toggle', onToggle, true);
       window.removeEventListener('beforeprint', revealAll);
     };
   }, []);
