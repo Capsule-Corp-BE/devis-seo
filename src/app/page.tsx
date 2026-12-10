@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { Configurator } from '@/components/configurator';
 import { QuoteProvider } from '@/components/quote-context';
 import { RequestForm } from '@/components/request-form';
+import { Fold } from '@/components/fold';
 import { delay, Hl, SectionLabel, SkewTitle } from '@/components/reveal';
 import { ScrollBuild } from '@/components/scroll-build';
 import { SeaToggle } from '@/components/sea-toggle';
@@ -120,262 +121,262 @@ export default function Home() {
 
       <QuoteProvider>
         <main>
-          <section className="block" id="seo-sea">
+          <section className="block block-fold" id="seo-sea">
             <div className="wrap">
-              <SectionLabel>1 · Comprendre</SectionLabel>
-              <SkewTitle text="Référencement naturel ou publicité : deux façons d'apparaître sur Google" />
-              <p className="lead" data-reveal="fade">
-                Le <strong>SEO</strong> (de l&apos;anglais <em>Search Engine Optimization</em>) et le <strong>référencement naturel</strong>, c&apos;est{' '}
-                <Hl tone="b">la même chose</Hl> : faire en sorte que Google choisisse de montrer votre site, sans que vous payiez pour chaque visite. Il ne faut
-                pas le confondre avec le <strong>SEA</strong>, le référencement payant : les annonces Google Ads, <Hl tone="o">où vous payez chaque clic</Hl>.
-              </p>
+              <Fold label="1 · Comprendre" title="Référencement naturel ou publicité : deux façons d'apparaître sur Google">
+                <p className="lead" data-reveal="fade">
+                  Le <strong>SEO</strong> (de l&apos;anglais <em>Search Engine Optimization</em>) et le <strong>référencement naturel</strong>, c&apos;est{' '}
+                  <Hl tone="b">la même chose</Hl> : faire en sorte que Google choisisse de montrer votre site, sans que vous payiez pour chaque visite. Il ne faut
+                  pas le confondre avec le <strong>SEA</strong>, le référencement payant : les annonces Google Ads, <Hl tone="o">où vous payez chaque clic</Hl>.
+                </p>
 
-              <div className="serp-grid">
-                <div className="serp" role="img" aria-label="Exemple de page de résultats Google pour « plombier liège » : annonces payantes, carte, puis résultats naturels" data-reveal="wipe">
-                  <div className="searchbar">
-                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                      <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                      <path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                    </svg>
-                    plombier liège
-                  </div>
-                  <div className="zone ads">
-                    <div className="zone-tag">Annonces payantes · SEA</div>
-                    <div className="res">
-                      <span className="sp">Sponsorisé</span>
-                      <span className="t">Dépannage plomberie 24h/24</span>
-                      <span className="u">www.exemple-depannage.be</span>
+                <div className="serp-grid">
+                  <div className="serp" role="img" aria-label="Exemple de page de résultats Google pour « plombier liège » : annonces payantes, carte, puis résultats naturels" data-reveal="wipe">
+                    <div className="searchbar">
+                      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                        <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                        <path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                      </svg>
+                      plombier liège
                     </div>
-                    <div className="res">
-                      <span className="sp">Sponsorisé</span>
-                      <span className="t">Plombier agréé, devis gratuit</span>
-                      <span className="u">www.exemple-plombier.be</span>
-                    </div>
-                  </div>
-                  <div className="zone local">
-                    <div className="zone-tag">Carte · SEO local</div>
-                    <div className="map">
-                      <div className="pin">●</div>
+                    <div className="zone ads">
+                      <div className="zone-tag">Annonces payantes · SEA</div>
                       <div className="res">
-                        <span className="t">Plomberie Dupont</span>
-                        <span className="u">4,8 ★ · 112 avis · Liège · ouvert</span>
+                        <span className="sp">Sponsorisé</span>
+                        <span className="t">Dépannage plomberie 24h/24</span>
+                        <span className="u">www.exemple-depannage.be</span>
+                      </div>
+                      <div className="res">
+                        <span className="sp">Sponsorisé</span>
+                        <span className="t">Plombier agréé, devis gratuit</span>
+                        <span className="u">www.exemple-plombier.be</span>
+                      </div>
+                    </div>
+                    <div className="zone local">
+                      <div className="zone-tag">Carte · SEO local</div>
+                      <div className="map">
+                        <div className="pin">●</div>
+                        <div className="res">
+                          <span className="t">Plomberie Dupont</span>
+                          <span className="u">4,8 ★ · 112 avis · Liège · ouvert</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="zone seo">
+                      <div className="zone-tag">Résultats naturels · SEO</div>
+                      <div className="res">
+                        <span className="t">Plombier à Liège : interventions et tarifs</span>
+                        <span className="u">www.plomberie-dupont.be</span>
+                      </div>
+                      <div className="res">
+                        <span className="t">Fuite d&apos;eau : que faire en attendant le plombier ?</span>
+                        <span className="u">www.plomberie-dupont.be/conseils</span>
                       </div>
                     </div>
                   </div>
-                  <div className="zone seo">
-                    <div className="zone-tag">Résultats naturels · SEO</div>
-                    <div className="res">
-                      <span className="t">Plombier à Liège : interventions et tarifs</span>
-                      <span className="u">www.plomberie-dupont.be</span>
+
+                  <div className="explain">
+                    <div className="item" data-reveal="wipe" style={delay(0)}>
+                      <i className="dot dot-ads" />
+                      <div>
+                        <h3>Les annonces (SEA)</h3>
+                        <p>
+                          Vous payez à chaque clic. Vous apparaissez dès demain, et <Hl tone="o">vous disparaissez le jour où le budget s&apos;arrête</Hl>.
+                        </p>
+                      </div>
                     </div>
-                    <div className="res">
-                      <span className="t">Fuite d&apos;eau : que faire en attendant le plombier ?</span>
-                      <span className="u">www.plomberie-dupont.be/conseils</span>
+                    <div className="item" data-reveal="wipe" style={delay(120)}>
+                      <i className="dot dot-local" />
+                      <div>
+                        <h3>La carte (SEO local)</h3>
+                        <p>
+                          Votre fiche Google, avec vos avis et vos horaires. Elle ne s&apos;achète pas : elle se travaille. Pour un commerce ou un artisan,
+                          c&apos;est souvent là que viennent les appels.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="item" data-reveal="wipe" style={delay(240)}>
+                      <i className="dot dot-seo" />
+                      <div>
+                        <h3>Les résultats naturels (SEO)</h3>
+                        <p>
+                          Google classe les sites qu&apos;il juge les plus utiles. Aucun clic n&apos;est facturé. Il faut 3 à 6 mois pour y monter, mais{' '}
+                          <Hl tone="b">la place acquise reste quand on arrête de travailler dessus</Hl>.
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="explain">
-                  <div className="item" data-reveal="wipe" style={delay(0)}>
-                    <i className="dot dot-ads" />
-                    <div>
-                      <h3>Les annonces (SEA)</h3>
-                      <p>
-                        Vous payez à chaque clic. Vous apparaissez dès demain, et <Hl tone="o">vous disparaissez le jour où le budget s&apos;arrête</Hl>.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="item" data-reveal="wipe" style={delay(120)}>
-                    <i className="dot dot-local" />
-                    <div>
-                      <h3>La carte (SEO local)</h3>
-                      <p>
-                        Votre fiche Google, avec vos avis et vos horaires. Elle ne s&apos;achète pas : elle se travaille. Pour un commerce ou un artisan,
-                        c&apos;est souvent là que viennent les appels.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="item" data-reveal="wipe" style={delay(240)}>
-                    <i className="dot dot-seo" />
-                    <div>
-                      <h3>Les résultats naturels (SEO)</h3>
-                      <p>
-                        Google classe les sites qu&apos;il juge les plus utiles. Aucun clic n&apos;est facturé. Il faut 3 à 6 mois pour y monter, mais{' '}
-                        <Hl tone="b">la place acquise reste quand on arrête de travailler dessus</Hl>.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="compare-wrap" data-reveal="wipe">
-                <table className="compare">
-                  <thead>
-                    <tr>
-                      <td />
-                      <th scope="col">Référencement naturel (SEO)</th>
-                      <th scope="col">Publicité (SEA)</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[
-                      ['Ce que vous payez', 'Le travail sur votre site, chaque mois', 'Chaque clic, en plus de la gestion'],
-                      ['Premiers résultats', 'Entre 3 et 6 mois', 'Le jour même'],
-                      ['Quand vous arrêtez', 'Les positions acquises restent un temps', 'Vous disparaissez immédiatement'],
-                      ['Confiance des internautes', 'Élevée : la plupart cliquent sur les résultats naturels', 'Plus faible : l’étiquette « Sponsorisé » est visible'],
-                      ['Idéal pour', 'Construire une visibilité durable', 'Lancer une offre, une saison, une promotion'],
-                    ].map(([k, a, b]) => (
-                      <tr key={k}>
-                        <th scope="row">{k}</th>
-                        <td>{a}</td>
-                        <td>{b}</td>
+                <div className="compare-wrap" data-reveal="wipe">
+                  <table className="compare">
+                    <thead>
+                      <tr>
+                        <td />
+                        <th scope="col">Référencement naturel (SEO)</th>
+                        <th scope="col">Publicité (SEA)</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="note" data-reveal="fade">
-                <strong>Les deux se complètent.</strong> La publicité donne des visites tout de suite, le SEO construit une visibilité qui dure. Ce devis porte
-                sur le SEO ; nous gérons aussi vos campagnes Google Ads. <a href="#sea">Voir l&apos;offre publicité Google</a>
-              </p>
-              <div className="geo" data-reveal="wipe">
-                <span className="geo-badge">GEO</span>
-                <div>
-                  <h3>Être cité par les IA, inclus dans toutes nos formules</h3>
-                  <p>
-                    De plus en plus de gens posent leur question à ChatGPT, Perplexity ou aux résumés IA de Google plutôt que de parcourir des résultats. Ces
-                    outils citent quelques entreprises dans leur réponse. Le GEO (<em>Generative Engine Optimization</em>) consiste à travailler votre site
-                    pour en faire partie : des réponses claires aux questions de vos clients, des informations cohérentes partout sur le web, et un suivi
-                    chaque mois de ce que les IA disent de vous.
-                  </p>
-                  <p>
-                    Chez nous, <Hl tone="b">ce n&apos;est pas une option</Hl> : chaque formule travaille à la fois Google et les IA.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="block" id="mots-cles">
-            <div className="wrap">
-              <SectionLabel>2 · Les mots-clés</SectionLabel>
-              <SkewTitle text="Un mot-clé, c'est ce que vos clients tapent dans Google" />
-              <p className="lead" data-reveal="fade">
-                Un mot-clé est une recherche réelle, souvent de plusieurs mots. Nous choisissons ensemble ceux qui amènent des clients, puis nous suivons
-                chaque mois la position de votre site sur chacun d&apos;eux. Les mots-clés n&apos;ont pas tous la même valeur :
-              </p>
-              <div className="kw-grid">
-                {[
-                  ['plombier', 'Générique', 'Beaucoup de recherches, mais très disputé et peu précis : la personne est peut-être à Namur, ou cherche un emploi.', 5, 'très forte'],
-                  ['plombier liège urgence', 'Précis et local', null, 3, 'moyenne'],
-                  ['fuite chaudière que faire', 'Question', 'Une personne qui cherche une réponse. Un bon article la lui donne, lui fait connaître votre nom, et c’est le type de contenu que citent les IA.', 2, 'faible'],
-                ].map(([chip, title, text, level, label], i) => (
-                  <div className="kw" key={String(chip)} data-reveal="wipe" style={delay(i * 120)}>
-                    <span className="chip">{chip}</span>
-                    <h3>{title}</h3>
-                    <p>
-                      {text ?? (
-                        <>
-                          Moins de recherches, mais la personne a besoin de vous maintenant, près de chez vous. <Hl tone="b">C&apos;est souvent ici que se trouvent les clients</Hl>.
-                        </>
-                      )}
-                    </p>
-                    <div className="meter" role="img" aria-label={`Concurrence ${label}`}>
-                      {[0, 1, 2, 3, 4].map((n) => (
-                        <i key={n} className={n < Number(level) ? 'on' : undefined} />
+                    </thead>
+                    <tbody>
+                      {[
+                        ['Ce que vous payez', 'Le travail sur votre site, chaque mois', 'Chaque clic, en plus de la gestion'],
+                        ['Premiers résultats', 'Entre 3 et 6 mois', 'Le jour même'],
+                        ['Quand vous arrêtez', 'Les positions acquises restent un temps', 'Vous disparaissez immédiatement'],
+                        ['Confiance des internautes', 'Élevée : la plupart cliquent sur les résultats naturels', 'Plus faible : l’étiquette « Sponsorisé » est visible'],
+                        ['Idéal pour', 'Construire une visibilité durable', 'Lancer une offre, une saison, une promotion'],
+                      ].map(([k, a, b]) => (
+                        <tr key={k}>
+                          <th scope="row">{k}</th>
+                          <td>{a}</td>
+                          <td>{b}</td>
+                        </tr>
                       ))}
-                    </div>
-                    <div className="mlabels">
-                      <span>Concurrence</span>
-                      <span>{label}</span>
-                    </div>
+                    </tbody>
+                  </table>
+                </div>
+                <p className="note" data-reveal="fade">
+                  <strong>Les deux se complètent.</strong> La publicité donne des visites tout de suite, le SEO construit une visibilité qui dure. Ce devis porte
+                  sur le SEO ; nous gérons aussi vos campagnes Google Ads. <a href="#sea">Voir l&apos;offre publicité Google</a>
+                </p>
+                <div className="geo" data-reveal="wipe">
+                  <span className="geo-badge">GEO</span>
+                  <div>
+                    <h3>Être cité par les IA, inclus dans toutes nos formules</h3>
+                    <p>
+                      De plus en plus de gens posent leur question à ChatGPT, Perplexity ou aux résumés IA de Google plutôt que de parcourir des résultats. Ces
+                      outils citent quelques entreprises dans leur réponse. Le GEO (<em>Generative Engine Optimization</em>) consiste à travailler votre site
+                      pour en faire partie : des réponses claires aux questions de vos clients, des informations cohérentes partout sur le web, et un suivi
+                      chaque mois de ce que les IA disent de vous.
+                    </p>
+                    <p>
+                      Chez nous, <Hl tone="b">ce n&apos;est pas une option</Hl> : chaque formule travaille à la fois Google et les IA.
+                    </p>
                   </div>
-                ))}
-              </div>
-              <h3 data-reveal="fade">Combien de mots-clés suivre ?</h3>
-              <div className="howmany">
-                {[
-                  ['30', 'Un commerce ou un artisan dans une ville : vos services × votre zone, plus votre nom.'],
-                  ['75', 'Une PME avec plusieurs services ou plusieurs communes, et des articles de conseil.'],
-                  ['150 +', 'Une boutique en ligne, un site en français et en néerlandais, ou un secteur très concurrentiel.'],
-                ].map(([n, t], i) => (
-                  <div key={n} data-reveal="wipe" style={delay(i * 120)}>
-                    <strong className="tnum">{n}</strong>
-                    <span>{t}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="help" data-reveal="fade">
-                Plus de mots-clés ne veut pas dire de meilleurs résultats : <Hl tone="b">mieux vaut 30 recherches qui amènent des clients que 300 qui n&apos;en amènent aucun</Hl>.
-              </p>
+                </div>
+              </Fold>
             </div>
           </section>
 
-          <section className="block" id="deroulement">
+          <section className="block block-fold" id="mots-cles">
             <div className="wrap">
-              <SectionLabel>3 · Le déroulement</SectionLabel>
-              <SkewTitle text="Comment se passe une mission, étape par étape" />
-              <p className="lead" data-reveal="fade">
-                On commence par comprendre votre activité et l&apos;état de votre site. Ensuite, le travail se répète chaque mois, et les priorités
-                s&apos;ajustent selon les résultats.
-              </p>
-              <ol className="timeline">
-                {STEPS.map(([title, when, text], i) => (
-                  <li className="tl" key={title} data-reveal="tl" style={delay(i * 120)}>
-                    <span className="tl-num" aria-hidden="true">
-                      {i + 1}
-                    </span>
-                    <div className="tl-card">
-                      <div className="tl-head">
-                        <h3>{title}</h3>
-                        <span className="tl-when">{when}</span>
-                      </div>
+              <Fold label="2 · Les mots-clés" title="Un mot-clé, c'est ce que vos clients tapent dans Google">
+                <p className="lead" data-reveal="fade">
+                  Un mot-clé est une recherche réelle, souvent de plusieurs mots. Nous choisissons ensemble ceux qui amènent des clients, puis nous suivons
+                  chaque mois la position de votre site sur chacun d&apos;eux. Les mots-clés n&apos;ont pas tous la même valeur :
+                </p>
+                <div className="kw-grid">
+                  {[
+                    ['plombier', 'Générique', 'Beaucoup de recherches, mais très disputé et peu précis : la personne est peut-être à Namur, ou cherche un emploi.', 5, 'très forte'],
+                    ['plombier liège urgence', 'Précis et local', null, 3, 'moyenne'],
+                    ['fuite chaudière que faire', 'Question', 'Une personne qui cherche une réponse. Un bon article la lui donne, lui fait connaître votre nom, et c’est le type de contenu que citent les IA.', 2, 'faible'],
+                  ].map(([chip, title, text, level, label], i) => (
+                    <div className="kw" key={String(chip)} data-reveal="wipe" style={delay(i * 120)}>
+                      <span className="chip">{chip}</span>
+                      <h3>{title}</h3>
                       <p>
                         {text ?? (
                           <>
-                            <Hl tone="b">Nos développeurs corrigent eux-mêmes</Hl> ce qui freine votre site : vitesse, balises, structure, données pour Google et
-                            les IA.
+                            Moins de recherches, mais la personne a besoin de vous maintenant, près de chez vous. <Hl tone="b">C&apos;est souvent ici que se trouvent les clients</Hl>.
                           </>
                         )}
                       </p>
+                      <div className="meter" role="img" aria-label={`Concurrence ${label}`}>
+                        {[0, 1, 2, 3, 4].map((n) => (
+                          <i key={n} className={n < Number(level) ? 'on' : undefined} />
+                        ))}
+                      </div>
+                      <div className="mlabels">
+                        <span>Concurrence</span>
+                        <span>{label}</span>
+                      </div>
                     </div>
-                  </li>
-                ))}
-                <li className="tl loop" data-reveal="tl">
-                  <span className="tl-num" aria-hidden="true">
-                    Suite
-                  </span>
-                  <div className="tl-card">
-                    <div className="tl-head">
-                      <h3>Et on recommence</h3>
+                  ))}
+                </div>
+                <h3 data-reveal="fade">Combien de mots-clés suivre ?</h3>
+                <div className="howmany">
+                  {[
+                    ['30', 'Un commerce ou un artisan dans une ville : vos services × votre zone, plus votre nom.'],
+                    ['75', 'Une PME avec plusieurs services ou plusieurs communes, et des articles de conseil.'],
+                    ['150 +', 'Une boutique en ligne, un site en français et en néerlandais, ou un secteur très concurrentiel.'],
+                  ].map(([n, t], i) => (
+                    <div key={n} data-reveal="wipe" style={delay(i * 120)}>
+                      <strong className="tnum">{n}</strong>
+                      <span>{t}</span>
                     </div>
-                    <p className="tl-done">Les étapes 5 et 6 se répètent chaque mois. Votre visibilité se construit mois après mois.</p>
-                  </div>
-                </li>
-              </ol>
+                  ))}
+                </div>
+                <p className="help" data-reveal="fade">
+                  Plus de mots-clés ne veut pas dire de meilleurs résultats : <Hl tone="b">mieux vaut 30 recherches qui amènent des clients que 300 qui n&apos;en amènent aucun</Hl>.
+                </p>
+              </Fold>
             </div>
           </section>
 
-          <section className="block" id="rapport">
+          <section className="block block-fold" id="deroulement">
             <div className="wrap">
-              <SectionLabel>4 · Le suivi</SectionLabel>
-              <SkewTitle text="Chaque mois, un rapport clair sur ce qui a été fait et ce que ça donne" />
-              <p className="lead" data-reveal="fade">
-                Le rapport est rédigé en français simple, <Hl tone="b">sans jargon</Hl>. Il répond à deux questions : qu&apos;avons-nous fait pour vous ce
-                mois-ci, et qu&apos;est-ce que ça a changé pour votre activité.
-              </p>
-              <ul className="report">
-                {REPORT.map(([t, d], i) => (
-                  <li key={t} data-reveal="wipe" style={delay(i * 90)}>
-                    <Check />
-                    <div>
-                      <b>{t}</b>
-                      <br />
-                      <span>{d}</span>
+              <Fold label="3 · Le déroulement" title="Comment se passe une mission, étape par étape">
+                <p className="lead" data-reveal="fade">
+                  On commence par comprendre votre activité et l&apos;état de votre site. Ensuite, le travail se répète chaque mois, et les priorités
+                  s&apos;ajustent selon les résultats.
+                </p>
+                <ol className="timeline">
+                  {STEPS.map(([title, when, text], i) => (
+                    <li className="tl" key={title} data-reveal="tl" style={delay(i * 120)}>
+                      <span className="tl-num" aria-hidden="true">
+                        {i + 1}
+                      </span>
+                      <div className="tl-card">
+                        <div className="tl-head">
+                          <h3>{title}</h3>
+                          <span className="tl-when">{when}</span>
+                        </div>
+                        <p>
+                          {text ?? (
+                            <>
+                              <Hl tone="b">Nos développeurs corrigent eux-mêmes</Hl> ce qui freine votre site : vitesse, balises, structure, données pour Google et
+                              les IA.
+                            </>
+                          )}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                  <li className="tl loop" data-reveal="tl">
+                    <span className="tl-num" aria-hidden="true">
+                      Suite
+                    </span>
+                    <div className="tl-card">
+                      <div className="tl-head">
+                        <h3>Et on recommence</h3>
+                      </div>
+                      <p className="tl-done">Les étapes 5 et 6 se répètent chaque mois. Votre visibilité se construit mois après mois.</p>
                     </div>
                   </li>
-                ))}
-              </ul>
+                </ol>
+              </Fold>
+            </div>
+          </section>
+
+          <section className="block block-fold" id="rapport">
+            <div className="wrap">
+              <Fold label="4 · Le suivi" title="Chaque mois, un rapport clair sur ce qui a été fait et ce que ça donne">
+                <p className="lead" data-reveal="fade">
+                  Le rapport est rédigé en français simple, <Hl tone="b">sans jargon</Hl>. Il répond à deux questions : qu&apos;avons-nous fait pour vous ce
+                  mois-ci, et qu&apos;est-ce que ça a changé pour votre activité.
+                </p>
+                <ul className="report">
+                  {REPORT.map(([t, d], i) => (
+                    <li key={t} data-reveal="wipe" style={delay(i * 90)}>
+                      <Check />
+                      <div>
+                        <b>{t}</b>
+                        <br />
+                        <span>{d}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </Fold>
             </div>
           </section>
 

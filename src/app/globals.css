@@ -323,3 +323,13 @@ legend.step-title{padding:0;width:100%}
 .serp[role="img"] *{pointer-events:none}
 /* Sur fond bleu (encart GEO), le surlignage bleu passe en blanc pour rester visible */
 .geo mark.hl-b{background-image:linear-gradient(#fff,#fff)}
+
+/* Sections explicatives repliées (1 à 4) : le « + » du libellé et le titre ouvrent la section */
+section.block-fold{padding-block:2rem 0}
+.fold > summary{list-style:none;cursor:pointer;display:grid;gap:1.5rem}
+.fold > summary::-webkit-details-marker{display:none}
+.fold > summary:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+.fold > summary .label::before{font:500 1.25rem/1 var(--font-mono);transition:color .15s}
+.fold[open] > summary .label::before{content:"−"}
+.fold > summary:hover .label::before{color:var(--orange)}
+.fold-body{display:grid;gap:1.5rem;padding-top:1.5rem}
