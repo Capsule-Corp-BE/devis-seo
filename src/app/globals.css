@@ -334,6 +334,9 @@ html:has(.needs-dialog[open]){overflow:hidden}
 .needs-dialog::backdrop{background:rgba(28,30,30,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .needs-dialog > .wizard,.needs-dialog > .done{flex:1;min-height:0}
 .needs-dialog > .done{margin:0;border:0}
+/* Une fois la demande envoyée, la modale se resserre sur le message */
+.needs-dialog:has(> .done){width:min(480px,calc(100vw - 2rem));height:fit-content}
+.needs-dialog > .done{flex:none;align-content:start;justify-items:start}
 .wizard{display:flex;flex-direction:column;min-height:0}
 .wizard-head{display:grid;gap:.55rem;padding:1.1rem 1.4rem .9rem;border-bottom:1px solid var(--rule)}
 .wizard-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
@@ -380,6 +383,7 @@ fieldset.question .lbl .opt{font:400 .74rem var(--font-mono);color:var(--ink-2);
 .wizard .note{font-size:.92rem}
 @media (max-width:600px){
   .needs-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0}
+  .needs-dialog:has(> .done){width:calc(100vw - 2rem);height:fit-content;border:1px solid var(--ink)}
   .wizard-head,.wizard-body,.wizard-foot{padding-left:1rem;padding-right:1rem}
   .wizard-foot{padding-bottom:max(.85rem,env(safe-area-inset-bottom,0px))}
 }
