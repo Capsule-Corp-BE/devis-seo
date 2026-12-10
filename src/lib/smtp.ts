@@ -19,6 +19,8 @@ export async function sendMail(mail: OutgoingMail): Promise<void> {
     const file = path.join(dir, `${new Date().toISOString().replace(/[:.]/g, '-')}.txt`);
     await writeFile(file, `Sujet : ${mail.subject}\nRépondre à : ${mail.replyTo}\n\n${mail.text}\n`);
     console.info(`[devis] SMTP non configuré : e-mail écrit dans ${path.relative(process.cwd(), file)}`);
+    // Développement uniquement : le contenu complet s'affiche dans le terminal de `pnpm dev`.
+    console.info(`\n──── e-mail de demande ────\nSujet : ${mail.subject}\nRépondre à : ${mail.replyTo}\n\n${mail.text}\n───────────────────────────\n`);
     return;
   }
   transporter ??= nodemailer.createTransport({

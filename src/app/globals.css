@@ -288,7 +288,8 @@ mark.hl-o{background-image:repeating-linear-gradient(120deg,rgba(255,255,255,.28
 .field-error{font-size:.86rem;color:#b42318;font-weight:500}
 .field-error::before{content:"! ";font-family:var(--font-mono)}
 .consent{display:grid;grid-template-columns:22px 1fr;gap:.7rem;align-items:start;font-size:.92rem;color:var(--ink-2)}
-.consent input{width:20px;height:20px;margin:.15rem 0 0;accent-color:var(--ink)}
+/* La règle générale .field input (hauteur 44 px, largeur 100 %) ne doit pas toucher la case à cocher */
+.field .consent input{width:20px;height:20px;min-height:0;padding:0;margin:.15rem 0 0;accent-color:var(--ink)}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .form-actions{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
 .form-actions .btn[disabled]{opacity:.6;cursor:progress}
@@ -330,7 +331,7 @@ section.block-fold{padding-block:2rem 0}
 html:has(.needs-dialog[open]){overflow:hidden}
 .needs-dialog{width:min(760px,calc(100vw - 2rem));height:min(760px,calc(100dvh - 2rem));max-height:none;padding:0;border:1px solid var(--ink);background:var(--sheet);color:var(--ink);box-shadow:0 24px 60px rgba(28,30,30,.25)}
 .needs-dialog[open]{display:flex;flex-direction:column}
-.needs-dialog::backdrop{background:rgba(28,30,30,.55)}
+.needs-dialog::backdrop{background:rgba(28,30,30,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .needs-dialog > .wizard,.needs-dialog > .done{flex:1;min-height:0}
 .needs-dialog > .done{margin:0;border:0}
 .wizard{display:flex;flex-direction:column;min-height:0}
