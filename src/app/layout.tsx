@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from 'next';
 import { JetBrains_Mono, Roboto } from 'next/font/google';
+import { readSiteUrl } from '@/lib/env';
 import './globals.css';
 
 const roboto = Roboto({ subsets: ['latin'], weight: ['400', '500', '700', '900'], variable: '--font-roboto', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500', '700'], variable: '--font-jetbrains', display: 'swap' });
 
-const siteUrl = process.env.SITE_URL ?? 'http://localhost:3000';
+const siteUrl = readSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
