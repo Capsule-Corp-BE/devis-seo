@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { EXTRA_CONTENT_MAX, FREQUENCIES, KEYWORD_MAX, OPTION_IDS, PACK_IDS, SITE_KINDS, ZONES } from './pricing';
+import { EXTRA_CONTENT_MAX, FREQUENCIES, KEYWORD_MAX, OPTION_IDS, ORIGINS, PACK_IDS, SITE_KINDS, ZONES } from './pricing';
 
 const singleLine = (max: number) =>
   z
@@ -22,6 +22,7 @@ export const contactSchema = z.object({
 
 export const selectionSchema = z.object({
   site: z.enum(SITE_KINDS),
+  origin: z.enum(ORIGINS),
   zone: z.enum(ZONES),
   pack: z.enum(PACK_IDS),
   keywords: z.number().int().min(0).max(KEYWORD_MAX),

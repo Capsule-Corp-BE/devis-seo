@@ -58,6 +58,12 @@ describe('handleQuoteRequest', () => {
     expect(res.status).toBe(400);
   });
 
+  it("exige de savoir qui a réalisé le site", async () => {
+    const { origin: _origin, ...selection } = validBody().selection;
+    const res = await handleQuoteRequest({ ...validBody(), selection }, '1.2.3.4', deps());
+    expect(res.status).toBe(400);
+  });
+
   it("ignore en silence un robot qui remplit le champ caché, sans envoyer d'e-mail", async () => {
     const d = deps();
     const res = await handleQuoteRequest({ ...validBody(), company_url: 'http://spam.example' }, '1.2.3.4', d);

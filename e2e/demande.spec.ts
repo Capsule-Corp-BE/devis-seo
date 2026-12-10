@@ -3,6 +3,12 @@ import { expect, test } from '@playwright/test';
 test('un visiteur compose son devis et envoie sa demande', async ({ page }) => {
   await page.goto('/#devis');
 
+  // Un site fait ailleurs : la condition est affichée et reprise dans le récapitulatif.
+  await expect(page.locator('#origin-note')).toContainText('que nous avons réalisés ou que nous hébergeons');
+  await expect(page.locator('#demande pre')).toContainText('reprise du site à prévoir');
+  await page.getByRole('radio', { name: /^capsule corp/ }).check();
+  await expect(page.locator('#demande pre')).toContainText('Réalisé ou hébergé par capsule corp : oui');
+
   // Une boutique en ligne : la formule conseillée passe au Pack Performance.
   await page.getByRole('radio', { name: /Boutique en ligne/ }).check();
   await expect(page.getByRole('radio', { name: /Pack Performance/ })).toBeChecked();
@@ -13,6 +19,7 @@ test('un visiteur compose son devis et envoie sa demande', async ({ page }) => {
   await page.getByRole('button', { name: 'Un contenu de plus' }).click();
   await page.getByRole('button', { name: 'Un contenu de plus' }).click();
   await expect(estimation).toContainText('1 380 €');
+  await expect(estimation).toContainText('6 contenus publiés par mois');
 
   const form = page.locator('#demande form');
   await form.getByLabel('Nom et prénom').fill('Marie Dupont');

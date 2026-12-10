@@ -87,6 +87,19 @@ describe('recapText', () => {
     expect(text).toContain(`Mensuel : ${formatEur(500)} HT`);
     expect(text).toContain('Total sur 3 mois');
     expect(text).toContain('Visibilité dans les IA (GEO) : incluse');
+    expect(text).toContain('Contenus publiés : 2 contenus par mois');
     expect(text).toContain('publicité Google');
+  });
+
+  it('additionne les contenus inclus et les contenus en plus', () => {
+    const sel = base({ extraContents: 2 });
+    expect(recapText(sel, computeQuote(sel))).toContain('Contenus publiés : 3 contenus par mois (1 inclus + 2 en plus)');
+  });
+
+  it('signale un site à reprendre quand il ne vient pas de chez nous', () => {
+    const ailleurs = base({ origin: 'ailleurs' });
+    expect(recapText(ailleurs, computeQuote(ailleurs))).toContain('reprise du site à prévoir');
+    const chezNous = base({ origin: 'capsule' });
+    expect(recapText(chezNous, computeQuote(chezNous))).toContain('Réalisé ou hébergé par capsule corp : oui');
   });
 });
