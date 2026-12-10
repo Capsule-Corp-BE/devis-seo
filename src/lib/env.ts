@@ -48,8 +48,18 @@ export function readSmtpEnv(env: Env = process.env): SmtpEnv | null {
   return parsed.data;
 }
 
+const hopsSchema = z.object({ TRUSTED_PROXY_HOPS: z.coerce.number().int().min(1).max(10).default(1) });
+
+/** Nombre de reverse proxys de confiance devant le site (1 par défaut : un nginx ou équivalent). */
+export function readProxyHops(env: Env = process.env): number {
+  const parsed = hopsSchema.safeParse(env);
+  if (!parsed.success) fail(parsed.error);
+  return parsed.data.TRUSTED_PROXY_HOPS;
+}
+
 /** Appelé au démarrage du serveur : en production, une configuration incomplète l'empêche de démarrer. */
 export function assertServerEnv(env: Env = process.env): void {
   readSiteUrl(env);
   readSmtpEnv(env);
+  readProxyHops(env);
 }

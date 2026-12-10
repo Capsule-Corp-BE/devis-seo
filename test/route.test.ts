@@ -67,4 +67,10 @@ describe('POST /api/demande', () => {
     for (let i = 0; i < 6; i++) statuses.push((await post(JSON.stringify(validBody()), '192.0.2.7')).status);
     expect(statuses).toEqual([200, 200, 200, 200, 200, 429]);
   });
+
+  it("ne se laisse pas contourner en changeant l'IP annoncée en tête de X-Forwarded-For", async () => {
+    const statuses = [];
+    for (let i = 0; i < 6; i++) statuses.push((await post(JSON.stringify(validBody()), `198.51.100.${i}, 192.0.2.99`)).status);
+    expect(statuses.at(-1)).toBe(429);
+  });
 });

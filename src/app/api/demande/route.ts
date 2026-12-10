@@ -1,4 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { clientIp } from '@/lib/client-ip';
+import { readProxyHops } from '@/lib/env';
 import { handleQuoteRequest } from '@/lib/handle-request';
 import { createRateLimiter } from '@/lib/rate-limit';
 import { sendMail } from '@/lib/smtp';
@@ -17,7 +19,7 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json({ ok: false, error: 'Demande illisible. Rechargez la page et recommencez.' }, { status: 400 });
   }
-  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('x-real-ip') || 'inconnue';
+  const ip = clientIp(req.headers, readProxyHops());
   const res = await handleQuoteRequest(body, ip, {
     send: async (mail) => {
       try {
