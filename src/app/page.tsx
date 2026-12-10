@@ -12,7 +12,6 @@ const NAV = [
   ['#mots-cles', 'les mots-clés'],
   ['#deroulement', 'le déroulement'],
   ['#rapport', 'le rapport mensuel'],
-  ['#sea', 'publicité google'],
   ['#demande', 'décrire mon besoin'],
   ['#faq', 'questions fréquentes'],
 ] as const;
@@ -242,7 +241,7 @@ export default function Home() {
                 </div>
                 <p className="note" data-reveal="fade">
                   <strong>Les deux se complètent.</strong> La publicité donne des visites tout de suite, le SEO construit une visibilité qui dure. Notre
-                  accompagnement porte sur le SEO ; nous gérons aussi vos campagnes Google Ads. <a href="#sea">Voir l&apos;offre publicité Google</a>
+                  accompagnement porte sur le SEO ; nous gérons aussi vos campagnes Google Ads. Dites-le-nous dans votre demande.
                 </p>
                 <div className="geo" data-reveal="wipe">
                   <span className="geo-badge">GEO</span>
@@ -386,36 +385,9 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="block" id="sea">
-            <div className="wrap">
-              <div className="sea-cta" data-reveal="wipe">
-                <div>
-                  <div className="label">5 · Publicité Google</div>
-                  <h2>Besoin de clients tout de suite ?</h2>
-                  <p className="lead">
-                    Le SEO prend 3 à 6 mois. Pendant ce temps, des annonces Google Ads peuvent vous amener des demandes dès la première semaine.
-                  </p>
-                  <ul>
-                    <li>Nous créons vos annonces à partir de vos mots-clés et de vos services.</li>
-                    <li>
-                      <Hl tone="o">Rien n&apos;est diffusé sans votre accord</Hl>, et vous fixez le budget maximum.
-                    </li>
-                    <li>Chaque mois, le rapport montre ce que la publicité a coûté et rapporté.</li>
-                  </ul>
-                </div>
-                <div className="sea-side">
-                  <a className="btn-sea" href="#demande">
-                    en parler dans ma demande
-                  </a>
-                  <p>Indiquez votre intérêt dans le formulaire : nous joignons une proposition à votre devis, selon votre budget publicitaire.</p>
-                </div>
-              </div>
-            </div>
-          </section>
-
           <section className="block" id="demande">
             <div className="wrap">
-              <SectionLabel>6 · Votre besoin</SectionLabel>
+              <SectionLabel>5 · Votre besoin</SectionLabel>
               <SkewTitle text="Décrivez-nous votre besoin, nous vous envoyons un devis personnalisé" />
               <p className="lead" data-reveal="fade">
                 Quelques questions sur votre activité, vos clients et vos objectifs, en cinq minutes environ. Vous ne savez pas répondre ? Choisissez
@@ -427,7 +399,7 @@ export default function Home() {
 
           <section className="block" id="engagements">
             <div className="wrap">
-              <SectionLabel>7 · Nos engagements</SectionLabel>
+              <SectionLabel>6 · Nos engagements</SectionLabel>
               <SkewTitle text="Ce que nous promettons, et ce que personne ne peut promettre" />
               <div className="promise">
                 <div data-reveal="wipe">
@@ -464,7 +436,7 @@ export default function Home() {
 
           <section className="block" id="faq">
             <div className="wrap">
-              <SectionLabel>8 · Questions fréquentes</SectionLabel>
+              <SectionLabel>7 · Questions fréquentes</SectionLabel>
               <SkewTitle text="Ce que nos clients nous demandent" />
               <div className="faq">
                 {FAQ.map(([q, a], i) => (
