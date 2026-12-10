@@ -5,6 +5,7 @@ import { useQuote } from './quote-context';
 import {
   COMMITMENT_MONTHS,
   EXTRA_CONTENT_MAX,
+  formatContents,
   formatEur,
   isIncluded,
   KEYWORD_MAX,
@@ -199,9 +200,8 @@ export function Configurator() {
                 </div>
               </div>
               <p className="help" id="ct-help">
-                Votre formule comprend déjà des contenus, à un rythme fixé ensemble après l&apos;audit. Pour publier plus vite, ajoutez des contenus : une
-                nouvelle page ou un article de conseil, rédigé pour vous et relu par un humain. {formatEur(prices.extraContent)} par contenu supplémentaire,
-                chaque mois.
+                Le {pack.name} comprend {formatContents(pack.contents)} par mois : une nouvelle page ou un article de conseil, rédigé pour vous et relu
+                par un humain. Pour publier plus, chaque contenu supplémentaire coûte {formatEur(prices.extraContent)} par mois.
               </p>
             </div>
 
@@ -295,8 +295,8 @@ function Summary() {
         </div>
       </div>
       <p className="fine">
-        L&apos;audit est déduit de votre premier mois ({formatEur(q.deduction)} de remise). {q.keywords} mots-clés suivis, contenus à un rythme {q.pack.pace}
-        {q.extraContents ? ` + ${q.extraContents} par mois` : ''}, GEO inclus, rapport {sel.frequency === 'quinzaine' ? 'toutes les deux semaines' : 'mensuel'}.
+        L&apos;audit est déduit de votre premier mois ({formatEur(q.deduction)} de remise). {q.keywords} mots-clés suivis,{' '}
+        {formatContents(q.pack.contents + q.extraContents)} publié{q.pack.contents + q.extraContents > 1 ? 's' : ''} par mois, GEO inclus, rapport {sel.frequency === 'quinzaine' ? 'toutes les deux semaines' : 'mensuel'}.
         Montants HT, TVA 21 % en sus.
       </p>
       {sel.origin === 'ailleurs' ? <p className="sea-flag">+ Reprise de votre site chez nous : migration ou refonte, sur devis séparé.</p> : null}

@@ -35,7 +35,8 @@ export interface Pack {
   name: string;
   price: number;
   keywords: number;
-  pace: string;
+  /** Contenus publiés chaque mois, compris dans le prix. */
+  contents: number;
   audience: string;
   items: string[];
 }
@@ -46,27 +47,27 @@ export const PACKS: Record<PackId, Pack> = {
     name: 'Pack Local',
     price: 250,
     keywords: 30,
-    pace: 'régulier',
+    contents: 1,
     audience: 'Artisans, commerces et indépendants',
-    items: ['Optimisation de la fiche Google', 'Contenus à un rythme régulier', 'Corrections sur le site', 'Rapport mensuel'],
+    items: ['Optimisation de la fiche Google', '1 contenu publié par mois', 'Corrections sur le site', 'Rapport mensuel'],
   },
   growth: {
     id: 'growth',
     name: 'Pack Croissance',
     price: 500,
     keywords: 75,
-    pace: 'soutenu',
+    contents: 2,
     audience: 'PME',
-    items: ['Tout le Pack Local', 'Contenus à un rythme soutenu', 'Maillage entre vos pages', 'Appel mensuel'],
+    items: ['Tout le Pack Local', '2 contenus publiés par mois', 'Maillage entre vos pages', 'Appel mensuel'],
   },
   perf: {
     id: 'perf',
     name: 'Pack Performance',
     price: 1000,
     keywords: 150,
-    pace: 'intensif',
+    contents: 4,
     audience: 'Boutiques en ligne et secteurs concurrentiels',
-    items: ['Tout le Pack Croissance', 'Contenus à un rythme intensif', 'Français et néerlandais', 'Relations presse en ligne'],
+    items: ['Tout le Pack Croissance', '4 contenus publiés par mois', 'Français et néerlandais', 'Relations presse en ligne'],
   },
 };
 
@@ -176,6 +177,7 @@ export const prices = {
 
 const eurFormat = new Intl.NumberFormat('fr-BE', { maximumFractionDigits: 0 });
 export const formatEur = (n: number) => `${eurFormat.format(n)} €`;
+export const formatContents = (n: number) => `${n} contenu${n > 1 ? 's' : ''}`;
 
 export function recapText(sel: Selection, q: Quote): string {
   const out = [
@@ -189,7 +191,7 @@ export function recapText(sel: Selection, q: Quote): string {
     `Formule : ${q.pack.name} (${formatEur(q.pack.price)}/mois)`,
     ...q.lines.map((l) => `  · ${l.label} : ${formatEur(l.amount)}/mois`),
     `Mots-clés suivis : ${q.keywords}`,
-    `Contenus : rythme ${q.pack.pace}${q.extraContents ? ` + ${q.extraContents} contenu(s) en plus par mois` : ''}`,
+    `Contenus publiés : ${formatContents(q.pack.contents + q.extraContents)} par mois${q.extraContents ? ` (${q.pack.contents} inclus + ${q.extraContents} en plus)` : ''}`,
     'Visibilité dans les IA (GEO) : incluse',
     `Rapport : ${sel.frequency === 'quinzaine' ? 'toutes les deux semaines' : 'mensuel'}`,
   ];

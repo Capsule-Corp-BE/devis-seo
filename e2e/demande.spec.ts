@@ -19,6 +19,7 @@ test('un visiteur compose son devis et envoie sa demande', async ({ page }) => {
   await page.getByRole('button', { name: 'Un contenu de plus' }).click();
   await page.getByRole('button', { name: 'Un contenu de plus' }).click();
   await expect(estimation).toContainText('1 380 €');
+  await expect(estimation).toContainText('6 contenus publiés par mois');
 
   const form = page.locator('#demande form');
   await form.getByLabel('Nom et prénom').fill('Marie Dupont');

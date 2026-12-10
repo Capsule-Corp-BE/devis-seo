@@ -6,7 +6,7 @@ import { Fold } from '@/components/fold';
 import { delay, Hl, SectionLabel, SkewTitle } from '@/components/reveal';
 import { ScrollBuild } from '@/components/scroll-build';
 import { SeaToggle } from '@/components/sea-toggle';
-import { COMMITMENT_MONTHS } from '@/lib/pricing';
+import { COMMITMENT_MONTHS, formatContents, formatEur, PACKS, prices } from '@/lib/pricing';
 
 const NAV = [
   ['#seo-sea', 'seo ou publicité ?'],
@@ -55,7 +55,11 @@ const FAQ: [string, React.ReactNode][] = [
   ],
   [
     'Combien de contenus publiez-vous chaque mois ?',
-    "Ça dépend de votre marché et de votre formule. Un artisan dans sa ville n'a pas besoin du même rythme qu'une boutique en ligne nationale. Nous fixons le rythme ensemble après l'audit, et vous pouvez commander des contenus en plus.",
+    <>
+      Ça dépend de votre formule : {formatContents(PACKS.local.contents)} par mois dans le {PACKS.local.name},{' '}
+      {formatContents(PACKS.growth.contents)} dans le {PACKS.growth.name} et {formatContents(PACKS.perf.contents)} dans le {PACKS.perf.name}. Pour
+      publier plus, chaque contenu supplémentaire coûte {formatEur(prices.extraContent)} par mois. Nous choisissons les sujets ensemble après l&apos;audit.
+    </>,
   ],
   [
     'Qui rédige, et est-ce que je relis avant publication ?',
