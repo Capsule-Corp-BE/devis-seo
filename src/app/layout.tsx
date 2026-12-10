@@ -12,14 +12,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Devis SEO sur mesure | capsule corp',
   description:
-    "Comprenez le référencement naturel (SEO), la visibilité dans les IA (GEO) et la publicité Google, puis composez votre formule et recevez un devis précis.",
+    "Comprenez le référencement naturel (SEO), la visibilité dans les IA (GEO) et la publicité Google, puis décrivez votre besoin et recevez un devis personnalisé.",
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'fr_BE',
     siteName: 'capsule corp',
     title: 'Votre référencement, sur mesure',
-    description: 'SEO, GEO et publicité Google : composez votre formule en cinq minutes.',
+    description: 'SEO, GEO et publicité Google : décrivez votre besoin en cinq minutes, recevez un devis personnalisé.',
   },
   icons: { icon: '/capsulecorp-symbole.png' },
 };

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { EXTRA_CONTENT_MAX, FREQUENCIES, KEYWORD_MAX, OPTION_IDS, ORIGINS, PACK_IDS, SITE_KINDS, ZONES } from './pricing';
+import { needsSchema, type NeedsField } from './needs';
 
 const singleLine = (max: number) =>
   z
@@ -15,30 +15,19 @@ export const contactSchema = z.object({
   phone: singleLine(40)
     .refine((v) => v === '' || /^[+\d][\d\s./()-]{5,}$/.test(v), 'Ce numéro ne semble pas valide. Exemple : +32 4 123 45 67')
     .optional(),
-  website: singleLine(200).optional(),
   message: z.string().trim().max(2000, '2 000 caractères au maximum.').optional(),
   consent: z.literal(true, { error: 'Cochez cette case pour que nous puissions vous répondre.' }),
 });
 
-export const selectionSchema = z.object({
-  site: z.enum(SITE_KINDS),
-  origin: z.enum(ORIGINS),
-  zone: z.enum(ZONES),
-  pack: z.enum(PACK_IDS),
-  keywords: z.number().int().min(0).max(KEYWORD_MAX),
-  extraContents: z.number().int().min(0).max(EXTRA_CONTENT_MAX),
-  frequency: z.enum(FREQUENCIES),
-  options: z.array(z.enum(OPTION_IDS)).max(OPTION_IDS.length),
-  sea: z.boolean(),
-});
-
 export const quoteRequestSchema = z.object({
   contact: contactSchema,
-  selection: selectionSchema,
+  needs: needsSchema,
   /** Champ caché : un humain ne le remplit jamais. */
   company_url: z.string().optional(),
 });
 
 export type Contact = z.infer<typeof contactSchema>;
-export type QuoteRequest = z.infer<typeof quoteRequestSchema>;
 export type ContactField = keyof Contact;
+/** Les noms de champs du contact et du besoin sont distincts : une seule clé suffit pour situer une erreur. */
+export type FieldName = ContactField | NeedsField;
+export type FieldErrors = Partial<Record<FieldName, string>>;

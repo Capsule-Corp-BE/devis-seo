@@ -1,4 +1,4 @@
-import { computeQuote, PACKS, recapText, type Selection } from './pricing';
+import { needsText, sectorLabel, zoneLabel, type Needs } from './needs';
 import type { Contact } from './request-schema';
 
 export interface OutgoingMail {
@@ -10,23 +10,22 @@ export interface OutgoingMail {
 const oneLine = (s: string) => s.replace(/[\r\n]+/g, ' ').trim();
 
 /** E-mail envoyé à l'équipe. Texte brut : rien du formulaire n'est interprété comme du HTML. */
-export function buildRequestEmail(contact: Contact, selection: Selection): OutgoingMail {
-  const quote = computeQuote(selection);
+export function buildRequestEmail(contact: Contact, needs: Needs): OutgoingMail {
   const who = oneLine(contact.company ? `${contact.name} (${contact.company})` : contact.name);
   const text = [
-    'Nouvelle demande de devis SEO',
+    'Nouvelle demande de référencement',
     '',
     `Nom : ${oneLine(contact.name)}`,
     contact.company ? `Entreprise : ${oneLine(contact.company)}` : null,
     `E-mail : ${contact.email}`,
     contact.phone ? `Téléphone : ${oneLine(contact.phone)}` : null,
-    contact.website ? `Site : ${oneLine(contact.website)}` : null,
     contact.message ? `\nMessage :\n${contact.message}` : null,
     '',
     '---',
-    recapText(selection, quote),
+    '',
+    needsText(needs),
   ]
     .filter((l): l is string => l !== null)
     .join('\n');
-  return { subject: oneLine(`Devis SEO : ${who} – ${PACKS[selection.pack].name}`), text, replyTo: contact.email };
+  return { subject: oneLine(`Demande SEO : ${who} – ${sectorLabel(needs)}, ${zoneLabel(needs)}`), text, replyTo: contact.email };
 }
