@@ -89,4 +89,11 @@ describe('recapText', () => {
     expect(text).toContain('Visibilité dans les IA (GEO) : incluse');
     expect(text).toContain('publicité Google');
   });
+
+  it('signale un site à reprendre quand il ne vient pas de chez nous', () => {
+    const ailleurs = base({ origin: 'ailleurs' });
+    expect(recapText(ailleurs, computeQuote(ailleurs))).toContain('reprise du site à prévoir');
+    const chezNous = base({ origin: 'capsule' });
+    expect(recapText(chezNous, computeQuote(chezNous))).toContain('Réalisé ou hébergé par capsule corp : oui');
+  });
 });

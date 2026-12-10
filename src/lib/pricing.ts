@@ -5,12 +5,15 @@
  */
 
 export type SiteKind = 'vitrine' | 'bilingue' | 'shop';
+/** Qui a réalisé ou héberge le site : nous ne travaillons le SEO que sur les sites que nous avons en main. */
+export type SiteOrigin = 'capsule' | 'ailleurs';
 export type Zone = 'ville' | 'region' | 'pays';
 export type PackId = 'local' | 'growth' | 'perf';
 export type Frequency = 'mensuel' | 'quinzaine';
 export type OptionId = 'call' | 'ads';
 
 export const SITE_KINDS = ['vitrine', 'bilingue', 'shop'] as const satisfies readonly SiteKind[];
+export const ORIGINS = ['capsule', 'ailleurs'] as const satisfies readonly SiteOrigin[];
 export const ZONES = ['ville', 'region', 'pays'] as const satisfies readonly Zone[];
 export const PACK_IDS = ['local', 'growth', 'perf'] as const satisfies readonly PackId[];
 export const FREQUENCIES = ['mensuel', 'quinzaine'] as const satisfies readonly Frequency[];
@@ -97,6 +100,7 @@ export const ZONE_LABELS: Record<Zone, string> = { ville: 'Ville et alentours', 
 
 export interface Selection {
   site: SiteKind;
+  origin: SiteOrigin;
   zone: Zone;
   pack: PackId;
   keywords: number;
@@ -123,7 +127,7 @@ export interface Quote {
 }
 
 export function defaultSelection(): Selection {
-  return { site: 'vitrine', zone: 'ville', pack: 'local', keywords: 30, extraContents: 0, frequency: 'mensuel', options: [], sea: false };
+  return { site: 'vitrine', origin: 'ailleurs', zone: 'ville', pack: 'local', keywords: 30, extraContents: 0, frequency: 'mensuel', options: [], sea: false };
 }
 
 export function recommendPack(site: SiteKind, zone: Zone): PackId {
@@ -178,6 +182,9 @@ export function recapText(sel: Selection, q: Quote): string {
     'Estimation SEO – capsule corp',
     '',
     `Site : ${SITE_LABELS[sel.site]}`,
+    sel.origin === 'capsule'
+      ? 'Réalisé ou hébergé par capsule corp : oui'
+      : 'Réalisé ou hébergé par capsule corp : non, reprise du site à prévoir (migration ou refonte, sur devis)',
     `Zone : ${ZONE_LABELS[sel.zone]}`,
     `Formule : ${q.pack.name} (${formatEur(q.pack.price)}/mois)`,
     ...q.lines.map((l) => `  · ${l.label} : ${formatEur(l.amount)}/mois`),

@@ -15,6 +15,7 @@ import {
   PACKS,
   prices,
   type SiteKind,
+  type SiteOrigin,
   type Zone,
 } from '@/lib/pricing';
 
@@ -22,6 +23,10 @@ const SITES: { value: SiteKind; title: string; hint: string }[] = [
   { value: 'vitrine', title: 'Site vitrine', hint: 'Vous présentez vos services, en français.' },
   { value: 'bilingue', title: 'Site en français et néerlandais', hint: 'Vous visez des clients des deux côtés du pays.' },
   { value: 'shop', title: 'Boutique en ligne', hint: 'Vous vendez directement sur votre site.' },
+];
+const ORIGINS_UI: { value: SiteOrigin; title: string; hint: string }[] = [
+  { value: 'capsule', title: 'capsule corp', hint: 'Nous avons réalisé votre site, ou nous l’hébergeons.' },
+  { value: 'ailleurs', title: 'Un autre prestataire, ou vous-même', hint: 'Votre site a été fait ou est hébergé ailleurs.' },
 ];
 const ZONES_UI: { value: Zone; title: string; hint: string }[] = [
   { value: 'ville', title: 'Dans ma ville et alentours', hint: 'Liège, Namur, Charleroi…' },
@@ -64,7 +69,43 @@ export function Configurator() {
         </fieldset>
 
         <fieldset className="step" data-reveal="wipe" style={delay(120)}>
-          <StepHead n="02" title="Où sont vos clients ?" />
+          <StepHead n="02" title="Qui a réalisé votre site ?" />
+          <div className="choices">
+            {ORIGINS_UI.map((o) => (
+              <label className="choice" key={o.value}>
+                <input
+                  type="radio"
+                  name="origin"
+                  id={`origin-${o.value}`}
+                  value={o.value}
+                  checked={sel.origin === o.value}
+                  onChange={() => update({ origin: o.value })}
+                  aria-describedby="origin-note"
+                />
+                <span className="box">
+                  <b>{o.title}</b>
+                  <small>{o.hint}</small>
+                </span>
+              </label>
+            ))}
+          </div>
+          <p className="note" id="origin-note">
+            {sel.origin === 'capsule' ? (
+              <>
+                <strong>Parfait :</strong> nous avons déjà la main sur votre site, nos développeurs peuvent le corriger directement.
+              </>
+            ) : (
+              <>
+                <strong>Nous ne travaillons le référencement que sur les sites que nous avons réalisés ou que nous hébergeons.</strong> C&apos;est ce qui
+                nous permet de corriger le site nous-mêmes. Si le vôtre vient d&apos;ailleurs, nous vous proposerons d&apos;abord de le reprendre chez
+                nous : migration ou refonte, sur devis séparé. L&apos;estimation affichée vaut pour le référencement, une fois votre site chez nous.
+              </>
+            )}
+          </p>
+        </fieldset>
+
+        <fieldset className="step" data-reveal="wipe" style={delay(240)}>
+          <StepHead n="03" title="Où sont vos clients ?" />
           <div className="choices">
             {ZONES_UI.map((z) => (
               <label className="choice" key={z.value}>
@@ -78,8 +119,8 @@ export function Configurator() {
           </div>
         </fieldset>
 
-        <fieldset className="step" data-reveal="wipe" style={delay(240)}>
-          <StepHead n="03" title="Choisissez votre formule" />
+        <fieldset className="step" data-reveal="wipe" style={delay(360)}>
+          <StepHead n="04" title="Choisissez votre formule" />
           <div className="packs">
             {PACK_IDS.map((id) => {
               const p = PACKS[id];
@@ -108,8 +149,8 @@ export function Configurator() {
           </div>
         </fieldset>
 
-        <fieldset className="step" data-reveal="wipe" style={delay(360)}>
-          <StepHead n="04" title="Ajustez à votre besoin" />
+        <fieldset className="step" data-reveal="wipe" style={delay(480)}>
+          <StepHead n="05" title="Ajustez à votre besoin" />
           <div className="adjust">
             <div className="row">
               <div className="row-top">
@@ -258,6 +299,7 @@ function Summary() {
         {q.extraContents ? ` + ${q.extraContents} par mois` : ''}, GEO inclus, rapport {sel.frequency === 'quinzaine' ? 'toutes les deux semaines' : 'mensuel'}.
         Montants HT, TVA 21 % en sus.
       </p>
+      {sel.origin === 'ailleurs' ? <p className="sea-flag">+ Reprise de votre site chez nous : migration ou refonte, sur devis séparé.</p> : null}
       {sel.sea ? <p className="sea-flag">+ Publicité Google : proposition sur devis, selon votre budget.</p> : null}
       <a className="sea-link" href="#sea">
         Besoin de clients tout de suite ? Voir l&apos;offre publicité Google

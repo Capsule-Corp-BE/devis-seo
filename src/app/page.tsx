@@ -19,7 +19,7 @@ const NAV = [
 ] as const;
 
 const STEPS = [
-  ['Faire connaissance', 'Semaine 1', 'Vos objectifs (appels, demandes de devis, ventes), votre zone, vos concurrents. Vous nous donnez accès à votre site, à votre fiche Google et à Google Search Console.'],
+  ['Faire connaissance', 'Semaine 1', 'Vos objectifs (appels, demandes de devis, ventes), votre zone, vos concurrents. Vous nous donnez accès à votre fiche Google et à Google Search Console.'],
   ['Auditer votre site', 'Semaines 1 à 3', "Technique, contenus, concurrence, fiche Google et présence dans les IA. Vous recevez un rapport clair et un plan d'action sur 90 jours."],
   ['Choisir les mots-clés', 'Semaine 3', 'La liste des recherches qui amènent des clients, chacune reliée à une page de votre site, existante ou à créer.'],
   ['Corriger le site', 'Mois 1 et 2', null],
@@ -37,6 +37,14 @@ const REPORT = [
 ] as const;
 
 const FAQ: [string, React.ReactNode][] = [
+  [
+    'Vous travaillez sur n’importe quel site ?',
+    <>
+      Non. Nous ne faisons le référencement que des <Hl tone="o">sites que nous avons réalisés ou que nous hébergeons</Hl>. C&apos;est ce qui nous
+      permet de corriger le site nous-mêmes, sans dépendre d&apos;un autre prestataire. Si votre site a été fait ailleurs, nous vous proposons
+      d&apos;abord de le reprendre chez nous, par une migration ou une refonte, sur devis séparé.
+    </>,
+  ],
   [
     'Quand vais-je voir des résultats ?',
     <>
@@ -437,6 +445,7 @@ export default function Home() {
                   <h3>Nous nous engageons sur</h3>
                   <ul>
                     <li>Un audit complet de votre site avant de commencer, avec un plan sur 90 jours.</li>
+                    <li>Un site que nous connaissons de l&apos;intérieur : nous ne référençons que les sites que nous avons réalisés ou que nous hébergeons.</li>
                     <li>Les corrections techniques faites par nos développeurs, pas seulement recommandées.</li>
                     <li>La transparence : chaque action réalisée figure dans le rapport.</li>
                     <li>
@@ -501,6 +510,7 @@ export default function Home() {
       <footer>
         <div className="wrap">
           Estimation indicative, en euros hors TVA (TVA 21 % en sus). Le devis définitif est établi après un premier échange et l&apos;audit de votre site.
+          Référencement réservé aux sites réalisés ou hébergés par capsule corp ; la reprise d&apos;un site existant fait l&apos;objet d&apos;un devis séparé.
           Engagement de {COMMITMENT_MONTHS} mois, la durée du plan d&apos;action de l&apos;audit, puis résiliable chaque mois.
         </div>
       </footer>
