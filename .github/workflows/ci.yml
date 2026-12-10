@@ -24,3 +24,5 @@ jobs:
         env:
           # Obligatoire au build de production (balise canonique), voir src/lib/env.ts.
           SITE_URL: https://devis.capsulecorp.be
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
