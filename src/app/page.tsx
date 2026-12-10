@@ -107,7 +107,7 @@ export default function Home() {
               devis personnalisé.
             </p>
             <div className="hero-actions" data-reveal="fade" style={delay(450)}>
-              <a className="btn" href="#demande">
+              <a className="btn btn-cta" href="#demande">
                 décrire mon besoin
               </a>
             </div>
@@ -458,7 +458,7 @@ export default function Home() {
                 <SkewTitle text="Vos futurs clients vous cherchent déjà" />
                 <p>Décrivez-nous votre besoin. Nous revenons vers vous avec un devis personnalisé et une date pour l&apos;audit.</p>
                 <div className="actions">
-                  <a className="btn" href="#demande">
+                  <a className="btn btn-cta" href="#demande">
                     décrire mon besoin
                   </a>
                   <a className="btn-ghost" href="#faq">

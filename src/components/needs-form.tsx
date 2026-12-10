@@ -556,7 +556,7 @@ export function NeedsDialog() {
 
   return (
     <>
-      <button className="btn" type="button" onClick={show} aria-haspopup="dialog">
+      <button className="btn btn-cta" type="button" onClick={show} aria-haspopup="dialog">
         décrire mon besoin
       </button>
       <dialog className="needs-dialog" ref={ref} aria-labelledby="needs-dialog-title needs-step-title" onClose={() => setOpen(false)}>

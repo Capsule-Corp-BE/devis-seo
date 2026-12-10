@@ -2,7 +2,7 @@
 :root{
   --paper:#ededed; --sheet:#f7f7f6; --ink:#1c1e1e; --ink-2:#54595f; --rule:#c2c1c1; --grid:rgba(28,30,30,.08);
   --mint:#badedf; --mint-wash:#dcefef; --mint-ink:#2f6f72;
-  --orange:#f9893d; --orange-wash:#fde7d8; --orange-ink:#9a4a12;
+  --orange:#f9893d; --orange-strong:#e8752a; --orange-wash:#fde7d8; --orange-ink:#9a4a12;
   --dark:#1c1e1e; --dark-ink:#eae8e5; --dark-soft:#a9a6a1; --dark-rule:#3a3d3d;
   --ok:#2e7d4f; --ok-wash:#dcebe0;
   --local:#54595f; --local-wash:#e2e2e0;
@@ -61,6 +61,11 @@ section.block > .wrap{display:grid;gap:1.5rem}
 .summary .btn:hover,.final .btn:hover{background:#a6ced0}
 .btn-ghost{background:transparent;color:var(--dark-ink);border:1px solid #555}
 .btn-ghost:hover{border-color:var(--mint);color:var(--mint)}
+/* Action principale « décrire mon besoin » : orange de la charte, texte encre (6,9:1) */
+.btn.btn-cta{background:var(--orange);color:var(--ink)}
+.btn.btn-cta:hover{background:var(--orange-strong)}
+.btn.btn-cta:focus-visible{outline-color:var(--ink)}
+.final .btn.btn-cta:focus-visible{outline-color:var(--orange)}
 
 /* SERP schématique */
 .serp-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem;align-items:start}
