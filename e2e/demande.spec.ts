@@ -1,4 +1,10 @@
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
+
+/** Sans SMTP, le serveur de développement écrit chaque demande dans mail-outbox/. */
+const OUTBOX = path.join(process.cwd(), 'mail-outbox');
+const outboxFiles = async () => (await readdir(OUTBOX).catch(() => [])).sort();
 
 const form = (page: Page) => page.locator('#demande form');
 const next = (page: Page) => form(page).getByRole('button', { name: 'suivant' }).click();
@@ -61,12 +67,9 @@ test('un visiteur décrit son besoin étape par étape et envoie sa demande', as
 
   // 9. Coordonnées, avec le récapitulatif de ce qui sera envoyé.
   await expect(stepTitle(page)).toHaveText('Vos coordonnées');
-  const recap = page.locator('#demande pre');
-  await expect(recap).toContainText('Type : Boutique en ligne (50 à 500 produits)');
-  await expect(recap).toContainText('Zone : Ma ville et alentours : Namur, Jambes');
-  await expect(recap).toContainText('Site déjà traduit : En partie');
-  await expect(recap).not.toContainText('À NOTER');
   await expect(page.locator('#demande')).not.toContainText('€');
+  await expect(page.locator('#demande pre')).toHaveCount(0);
+  const before = await outboxFiles();
 
   await form(page).getByLabel('Nom et prénom').fill('Marie Dupont');
   await form(page).getByLabel('E-mail').fill('marie@example.be');
@@ -74,6 +77,17 @@ test('un visiteur décrit son besoin étape par étape et envoie sa demande', as
   await form(page).getByRole('button', { name: 'envoyer ma demande' }).click();
 
   await expect(page.getByRole('heading', { name: 'Demande envoyée. Merci !' })).toBeVisible();
+
+  // L'équipe reçoit le besoin structuré.
+  const added = (await outboxFiles()).filter((f) => !before.includes(f));
+  expect(added).toHaveLength(1);
+  const mail = await readFile(path.join(OUTBOX, added[0]!), 'utf8');
+  expect(mail).toContain('Sujet : Demande SEO : Marie Dupont – Commerce, Ma ville et alentours');
+  expect(mail).toContain('Type : Boutique en ligne (50 à 500 produits)');
+  expect(mail).toContain('Zone : Ma ville et alentours : Namur, Jambes');
+  expect(mail).toContain('Site déjà traduit : En partie');
+  expect(mail).toContain('- velos-namur.be');
+  expect(mail).toMatch(/À NOTER\n- Site fait ou hébergé ailleurs/);
 });
 
 test("une étape incomplète bloque le passage et signale la réponse manquante", async ({ page }) => {

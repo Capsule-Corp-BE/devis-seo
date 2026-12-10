@@ -15,7 +15,6 @@ import {
   KEYWORD_SOURCES,
   LANGUAGES,
   needsCities,
-  needsText,
   ORIGINS,
   SEA_INTEREST,
   SECTORS,
@@ -476,7 +475,7 @@ export function NeedsForm() {
   };
 
   return (
-    <div className={step === LAST ? 'request' : 'request single'}>
+    <div className="request single">
       <form className="form wizard" ref={formRef} onSubmit={onSubmit} noValidate aria-describedby="form-status" data-reveal="wipe">
         <div className="wizard-head">
           <p className="wizard-count">
@@ -511,12 +510,6 @@ export function NeedsForm() {
           </p>
         </div>
       </form>
-      {step === LAST ? (
-        <div className="recap-box">
-          <div className="label">Ce que vous nous envoyez</div>
-          <pre>{needsText(needs, { alerts: false })}</pre>
-        </div>
-      ) : null}
     </div>
   );
 }

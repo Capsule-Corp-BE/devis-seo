@@ -69,10 +69,8 @@ describe('needsText', () => {
     expect(needsText(withNeeds({ competitor1: undefined }))).toContain('CONCURRENTS\nÀ identifier par nous');
   });
 
-  it('garde les points d’attention pour l’équipe, pas pour le récapitulatif du client', () => {
-    const n = withNeeds({ origin: 'ailleurs' });
-    expect(needsText(n)).toContain('À NOTER');
-    expect(needsText(n, { alerts: false })).not.toContain('À NOTER');
+  it('termine par les points d’attention pour l’équipe', () => {
+    expect(needsText(withNeeds({ origin: 'ailleurs' }))).toMatch(/À NOTER\n- Site fait ou hébergé ailleurs/);
   });
 });
 

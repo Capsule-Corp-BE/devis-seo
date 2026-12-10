@@ -352,4 +352,3 @@ fieldset.question .lbl .opt{font:400 .74rem var(--font-mono);color:var(--ink-2);
 fieldset.question > legend.lbl{padding:0;font-weight:700;font-size:1rem;margin-bottom:.15rem}
 .wizard .btn-ghost{color:var(--ink);border-color:var(--ink)}
 .wizard .btn-ghost:hover{background:var(--mint-wash);color:var(--ink);border-color:var(--ink)}
-.request .recap-box pre{max-height:32rem;overflow:auto}

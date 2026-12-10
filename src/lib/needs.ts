@@ -260,7 +260,7 @@ export const STEPS = [
   { id: 'contact', title: 'Vos coordonnées', fields: [] },
 ] as const satisfies readonly { id: string; title: string; fields: readonly NeedsField[] }[];
 
-// ── Texte envoyé à l'équipe (et montré au client avant l'envoi) ───────────────
+// ── Texte envoyé à l'équipe ───────────────────────────────────────────────────
 
 const indent = (s: string) =>
   s
@@ -283,8 +283,7 @@ export function needsAlerts(n: Needs): string[] {
   return out;
 }
 
-/** `alerts: false` pour le récapitulatif montré au client : les points d'attention sont internes. */
-export function needsText(n: Needs, { alerts = true }: { alerts?: boolean } = {}): string {
+export function needsText(n: Needs): string {
   const competitors = [n.competitor1, n.competitor2, n.competitor3].filter((c): c is string => !blank(c));
   const sections: [string, (string | null | false | undefined)[]][] = [
     [
@@ -344,7 +343,7 @@ export function needsText(n: Needs, { alerts = true }: { alerts?: boolean } = {}
       ],
     ],
   ];
-  const notes = alerts ? needsAlerts(n) : [];
+  const notes = needsAlerts(n);
   if (notes.length) sections.push(['À NOTER', notes.map((a) => `- ${a}`)]);
   return sections.map(([title, lines]) => [title, ...lines.filter((l): l is string => typeof l === 'string')].join('\n')).join('\n\n');
 }
