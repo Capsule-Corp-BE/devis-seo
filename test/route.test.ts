@@ -1,17 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
-import { defaultSelection } from '@/lib/pricing';
+import { validBody as fullBody } from './fixtures';
 
 const sendMail = vi.fn();
 vi.mock('@/lib/smtp', () => ({ sendMail }));
 
 const { POST } = await import('@/app/api/demande/route');
 
-const validBody = () => ({
-  contact: { name: 'Marie Dupont', email: 'marie@example.be', consent: true },
-  selection: defaultSelection(),
-  company_url: '',
-});
+const validBody = fullBody;
 
 let ipCounter = 0;
 /** Une IP différente par requête : la limite de la route est partagée entre les tests. */
@@ -34,7 +30,7 @@ describe('POST /api/demande', () => {
   });
 
   it('refuse un corps trop long (413) sans rien envoyer', async () => {
-    const body = JSON.stringify({ ...validBody(), contact: { ...validBody().contact, message: 'x'.repeat(16_001) } });
+    const body = JSON.stringify({ ...validBody(), contact: { ...validBody().contact, message: 'x'.repeat(32_001) } });
     const res = await post(body);
     expect(res.status).toBe(413);
     expect(sendMail).not.toHaveBeenCalled();

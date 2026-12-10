@@ -6,7 +6,7 @@ import { createRateLimiter } from '@/lib/rate-limit';
 import { sendMail } from '@/lib/smtp';
 
 const limiter = createRateLimiter({ max: 5, windowMs: 10 * 60_000 });
-const MAX_BODY_BYTES = 16_000;
+const MAX_BODY_BYTES = 32_000;
 
 export async function POST(req: NextRequest) {
   const raw = await req.text();

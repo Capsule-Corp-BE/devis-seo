@@ -1,20 +1,19 @@
 import Image from 'next/image';
-import { Configurator } from '@/components/configurator';
-import { QuoteProvider } from '@/components/quote-context';
-import { RequestForm } from '@/components/request-form';
 import { Fold } from '@/components/fold';
+import { NeedsForm } from '@/components/needs-form';
 import { delay, Hl, SectionLabel, SkewTitle } from '@/components/reveal';
 import { ScrollBuild } from '@/components/scroll-build';
-import { SeaToggle } from '@/components/sea-toggle';
-import { COMMITMENT_MONTHS, formatContents, formatEur, PACKS, prices } from '@/lib/pricing';
+
+/** Durée d'engagement minimale, celle du plan d'action de l'audit. */
+const COMMITMENT_MONTHS = 3;
 
 const NAV = [
   ['#seo-sea', 'seo ou publicité ?'],
   ['#mots-cles', 'les mots-clés'],
   ['#deroulement', 'le déroulement'],
   ['#rapport', 'le rapport mensuel'],
-  ['#devis', 'composer mon devis'],
   ['#sea', 'publicité google'],
+  ['#demande', 'décrire mon besoin'],
   ['#faq', 'questions fréquentes'],
 ] as const;
 
@@ -55,11 +54,7 @@ const FAQ: [string, React.ReactNode][] = [
   ],
   [
     'Combien de contenus publiez-vous chaque mois ?',
-    <>
-      Ça dépend de votre formule : {formatContents(PACKS.local.contents)} par mois dans le {PACKS.local.name},{' '}
-      {formatContents(PACKS.growth.contents)} dans le {PACKS.growth.name} et {formatContents(PACKS.perf.contents)} dans le {PACKS.perf.name}. Pour
-      publier plus, chaque contenu supplémentaire coûte {formatEur(prices.extraContent)} par mois. Nous choisissons les sujets ensemble après l&apos;audit.
-    </>,
+    "Ça dépend de votre marché et de vos objectifs. Un artisan dans sa ville n'a pas besoin du même rythme qu'une boutique en ligne nationale. Nous fixons le nombre de contenus ensemble dans votre devis, et nous choisissons les sujets après l'audit.",
   ],
   [
     'Qui rédige, et est-ce que je relis avant publication ?',
@@ -67,11 +62,11 @@ const FAQ: [string, React.ReactNode][] = [
   ],
   [
     'Vous vous occupez de ma fiche Google ?',
-    "Oui, dans toutes les formules : informations à jour, photos, catégories, et des pages par ville ou par zone quand c'est utile. La réponse à vos avis clients reste entre vos mains : c'est votre voix, et vos clients la reconnaissent.",
+    "Oui, toujours : informations à jour, photos, catégories, et des pages par ville ou par zone quand c'est utile. La réponse à vos avis clients reste entre vos mains : c'est votre voix, et vos clients la reconnaissent.",
   ],
   [
     "C'est quoi, le GEO ?",
-    "C'est le travail pour que les assistants IA (ChatGPT, Perplexity, les résumés IA de Google) citent votre entreprise dans leurs réponses. Il est inclus dans toutes nos formules, et le rapport mensuel montre si les IA parlent de vous.",
+    "C'est le travail pour que les assistants IA (ChatGPT, Perplexity, les résumés IA de Google) citent votre entreprise dans leurs réponses. Il fait partie de chaque accompagnement, et le rapport mensuel montre si les IA parlent de vous.",
   ],
   [
     'Vous garantissez la première place sur Google ?',
@@ -109,12 +104,12 @@ export default function Home() {
             <SkewTitle as="h1" text="votre référencement, sur mesure" />
             <span className="bar" aria-hidden="true" data-reveal="wipe" style={delay(500)} />
             <p data-reveal="fade" style={delay(300)}>
-              Comprenez en cinq minutes ce qu&apos;est le SEO, ce qu&apos;il peut faire pour vous, et composez la formule qui vous convient. Le prix se calcule
-              au fur et à mesure.
+              Comprenez en cinq minutes ce qu&apos;est le SEO et ce qu&apos;il peut faire pour vous, puis décrivez-nous votre besoin. Nous vous envoyons un
+              devis personnalisé.
             </p>
             <div className="hero-actions" data-reveal="fade" style={delay(450)}>
-              <a className="btn" href="#devis">
-                composer mon devis
+              <a className="btn" href="#demande">
+                décrire mon besoin
               </a>
             </div>
           </div>
@@ -131,7 +126,6 @@ export default function Home() {
         </div>
       </header>
 
-      <QuoteProvider>
         <main>
           <section className="block block-fold" id="seo-sea">
             <div className="wrap">
@@ -247,13 +241,13 @@ export default function Home() {
                   </table>
                 </div>
                 <p className="note" data-reveal="fade">
-                  <strong>Les deux se complètent.</strong> La publicité donne des visites tout de suite, le SEO construit une visibilité qui dure. Ce devis porte
-                  sur le SEO ; nous gérons aussi vos campagnes Google Ads. <a href="#sea">Voir l&apos;offre publicité Google</a>
+                  <strong>Les deux se complètent.</strong> La publicité donne des visites tout de suite, le SEO construit une visibilité qui dure. Notre
+                  accompagnement porte sur le SEO ; nous gérons aussi vos campagnes Google Ads. <a href="#sea">Voir l&apos;offre publicité Google</a>
                 </p>
                 <div className="geo" data-reveal="wipe">
                   <span className="geo-badge">GEO</span>
                   <div>
-                    <h3>Être cité par les IA, inclus dans toutes nos formules</h3>
+                    <h3>Être cité par les IA, inclus dans chaque accompagnement</h3>
                     <p>
                       De plus en plus de gens posent leur question à ChatGPT, Perplexity ou aux résumés IA de Google plutôt que de parcourir des résultats. Ces
                       outils citent quelques entreprises dans leur réponse. Le GEO (<em>Generative Engine Optimization</em>) consiste à travailler votre site
@@ -261,7 +255,7 @@ export default function Home() {
                       chaque mois de ce que les IA disent de vous.
                     </p>
                     <p>
-                      Chez nous, <Hl tone="b">ce n&apos;est pas une option</Hl> : chaque formule travaille à la fois Google et les IA.
+                      Chez nous, <Hl tone="b">ce n&apos;est pas une option</Hl>  : nous travaillons toujours à la fois Google et les IA.
                     </p>
                   </div>
                 </div>
@@ -392,22 +386,11 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="block" id="devis">
-            <div className="wrap">
-              <SectionLabel>5 · Votre devis</SectionLabel>
-              <SkewTitle text="Composez votre formule" />
-              <p className="lead" data-reveal="fade">
-                Répondez aux deux premières questions : nous vous conseillons une formule. Vous pouvez ensuite l&apos;ajuster à votre besoin.
-              </p>
-              <Configurator />
-            </div>
-          </section>
-
           <section className="block" id="sea">
             <div className="wrap">
               <div className="sea-cta" data-reveal="wipe">
                 <div>
-                  <div className="label">6 · Publicité Google</div>
+                  <div className="label">5 · Publicité Google</div>
                   <h2>Besoin de clients tout de suite ?</h2>
                   <p className="lead">
                     Le SEO prend 3 à 6 mois. Pendant ce temps, des annonces Google Ads peuvent vous amener des demandes dès la première semaine.
@@ -421,8 +404,10 @@ export default function Home() {
                   </ul>
                 </div>
                 <div className="sea-side">
-                  <SeaToggle />
-                  <p>Proposition sur devis, selon votre budget publicitaire. Elle sera ajoutée à votre demande.</p>
+                  <a className="btn-sea" href="#demande">
+                    en parler dans ma demande
+                  </a>
+                  <p>Indiquez votre intérêt dans le formulaire : nous joignons une proposition à votre devis, selon votre budget publicitaire.</p>
                 </div>
               </div>
             </div>
@@ -430,19 +415,19 @@ export default function Home() {
 
           <section className="block" id="demande">
             <div className="wrap">
-              <SectionLabel>7 · Votre demande</SectionLabel>
-              <SkewTitle text="Recevez votre devis précis" />
+              <SectionLabel>6 · Votre besoin</SectionLabel>
+              <SkewTitle text="Décrivez-nous votre besoin, nous vous envoyons un devis personnalisé" />
               <p className="lead" data-reveal="fade">
-                Laissez-nous vos coordonnées : nous revenons vers vous avec un devis précis et une date pour l&apos;audit. Votre formule est jointe
-                automatiquement.
+                Quelques questions sur votre activité, vos clients et vos objectifs, en cinq minutes environ. Vous ne savez pas répondre ? Choisissez
+                « conseillez-moi » ou laissez vide : c&apos;est notre travail.
               </p>
-              <RequestForm />
+              <NeedsForm />
             </div>
           </section>
 
           <section className="block" id="engagements">
             <div className="wrap">
-              <SectionLabel>8 · Nos engagements</SectionLabel>
+              <SectionLabel>7 · Nos engagements</SectionLabel>
               <SkewTitle text="Ce que nous promettons, et ce que personne ne peut promettre" />
               <div className="promise">
                 <div data-reveal="wipe">
@@ -479,7 +464,7 @@ export default function Home() {
 
           <section className="block" id="faq">
             <div className="wrap">
-              <SectionLabel>9 · Questions fréquentes</SectionLabel>
+              <SectionLabel>8 · Questions fréquentes</SectionLabel>
               <SkewTitle text="Ce que nos clients nous demandent" />
               <div className="faq">
                 {FAQ.map(([q, a], i) => (
@@ -496,24 +481,23 @@ export default function Home() {
             <div className="wrap">
               <div className="final" data-reveal="wipe">
                 <SkewTitle text="Vos futurs clients vous cherchent déjà" />
-                <p>Composez votre formule et envoyez-nous votre demande. Nous revenons vers vous avec un devis précis et une date pour l&apos;audit.</p>
+                <p>Décrivez-nous votre besoin. Nous revenons vers vous avec un devis personnalisé et une date pour l&apos;audit.</p>
                 <div className="actions">
                   <a className="btn" href="#demande">
-                    envoyer ma demande
+                    décrire mon besoin
                   </a>
-                  <a className="btn-ghost" href="#devis">
-                    composer mon devis
+                  <a className="btn-ghost" href="#faq">
+                    questions fréquentes
                   </a>
                 </div>
               </div>
             </div>
           </section>
         </main>
-      </QuoteProvider>
 
       <footer>
         <div className="wrap">
-          Estimation indicative, en euros hors TVA (TVA 21 % en sus). Le devis définitif est établi après un premier échange et l&apos;audit de votre site.
+          Devis personnalisé, établi à partir de votre demande et d&apos;un premier échange.
           Référencement réservé aux sites réalisés ou hébergés par capsule corp ; la reprise d&apos;un site existant fait l&apos;objet d&apos;un devis séparé.
           Engagement de {COMMITMENT_MONTHS} mois, la durée du plan d&apos;action de l&apos;audit, puis résiliable chaque mois.
         </div>

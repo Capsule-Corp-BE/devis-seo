@@ -1,6 +1,6 @@
 # devis-seo
 
-Site public de capsule corp qui explique le référencement (SEO, GEO, publicité Google) et permet au client de composer son devis, puis de nous l'envoyer.
+Site public de capsule corp qui explique le référencement (SEO, GEO, publicité Google) et permet au client de décrire son besoin dans un formulaire en étapes. Nous lui renvoyons un devis personnalisé : aucun prix n'est affiché sur le site.
 
 ## Démarrer
 
@@ -15,7 +15,8 @@ Sans `SMTP_HOST` en développement, les demandes sont écrites dans `mail-outbox
 ## Commandes
 
 ```bash
-pnpm test        # Vitest : calcul du devis, validation, envoi, anti-spam
+pnpm test        # Vitest : règles du questionnaire, validation, e-mail, envoi, anti-spam
+pnpm test:e2e    # Playwright : parcours complet du formulaire (réutilise `pnpm dev` s'il tourne)
 pnpm typecheck
 pnpm lint
 pnpm build && pnpm start
@@ -23,9 +24,9 @@ pnpm build && pnpm start
 
 ## Où changer quoi
 
-- **Prix, formules, options** : `src/lib/pricing.ts`, seul endroit où vivent les prix. La page les affiche, l'API les recalcule à la réception : l'e-mail ne dépend jamais des montants envoyés par le navigateur.
+- **Questions, choix, étapes et règles** : `src/lib/needs.ts`, seul endroit où vit le questionnaire : choix proposés, questions conditionnelles et champs obligatoires (`checkNeeds`), découpage en étapes (`STEPS`), texte envoyé à l'équipe (`needsText`) et points d'attention (`needsAlerts`). Le formulaire et l'API appliquent les mêmes règles.
+- **Affichage du formulaire** : `src/components/needs-form.tsx` (une étape à la fois). Coordonnées validées dans `src/lib/request-schema.ts`.
 - **Textes de la page** : `src/app/page.tsx`.
-- **Formulaire** : `src/components/request-form.tsx` ; règles de validation dans `src/lib/request-schema.ts`.
 - **Style** : `src/app/globals.css`, charte de capsulecorp.be (fond #EDEDED, encre #1C1E1E, bleu #BADEDF, orange #F9893D, Roboto et JetBrains Mono).
 - **Animations** : `data-reveal="skew | fade | wipe | tl | hl"` sur un élément ; `src/components/scroll-build.tsx` le fait apparaître au défilement. Sans JavaScript ou avec « réduire les animations », tout est visible d'emblée.
 

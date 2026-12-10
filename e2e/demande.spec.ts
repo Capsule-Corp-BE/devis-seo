@@ -1,44 +1,94 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
-test('un visiteur compose son devis et envoie sa demande', async ({ page }) => {
-  await page.goto('/#devis');
+const form = (page: Page) => page.locator('#demande form');
+const next = (page: Page) => form(page).getByRole('button', { name: 'suivant' }).click();
+const pick = (page: Page, question: string | RegExp, answer: string | RegExp) =>
+  form(page).getByRole('group', { name: question }).getByRole('radio', { name: answer }).check();
+const tick = (page: Page, question: string | RegExp, answer: string | RegExp) =>
+  form(page).getByRole('group', { name: question }).getByRole('checkbox', { name: answer }).check();
+const stepTitle = (page: Page) => form(page).getByRole('heading', { level: 3 });
 
-  // Un site fait ailleurs : la condition est affichée et reprise dans le récapitulatif.
-  await expect(page.locator('#origin-note')).toContainText('que nous avons réalisés ou que nous hébergeons');
-  await expect(page.locator('#demande pre')).toContainText('reprise du site à prévoir');
-  await page.getByRole('radio', { name: /^capsule corp/ }).check();
-  await expect(page.locator('#demande pre')).toContainText('Réalisé ou hébergé par capsule corp : oui');
+test('un visiteur décrit son besoin étape par étape et envoie sa demande', async ({ page }) => {
+  await page.goto('/#demande');
 
-  // Une boutique en ligne : la formule conseillée passe au Pack Performance.
-  await page.getByRole('radio', { name: /Boutique en ligne/ }).check();
-  await expect(page.getByRole('radio', { name: /Pack Performance/ })).toBeChecked();
-  const estimation = page.getByRole('complementary', { name: 'Votre estimation' });
-  await expect(estimation).toContainText('1 000 €');
+  // 1. Site fait ailleurs : la condition d'accès s'affiche.
+  await expect(stepTitle(page)).toHaveText('Votre site');
+  await pick(page, /Qui a réalisé votre site/, /Un autre prestataire/);
+  await expect(form(page)).toContainText('que nous avons réalisés ou que nous hébergeons');
+  await pick(page, /Quel type de site/, /Boutique en ligne/);
+  await pick(page, /Combien de produits/, /50 à 500/);
+  await next(page);
 
-  // Deux contenus en plus : 1 000 + 2 × 190.
-  await page.getByRole('button', { name: 'Un contenu de plus' }).click();
-  await page.getByRole('button', { name: 'Un contenu de plus' }).click();
-  await expect(estimation).toContainText('1 380 €');
-  await expect(estimation).toContainText('6 contenus publiés par mois');
+  // 2. Activité
+  await expect(stepTitle(page)).toHaveText('Votre activité');
+  await pick(page, /secteur/, 'Commerce');
+  await form(page).getByLabel(/services ou produits principaux/).fill('Vélos électriques\nRéparation de vélos');
+  await pick(page, /Vous travaillez avec/, 'Des particuliers');
+  await next(page);
 
-  const form = page.locator('#demande form');
-  await form.getByLabel('Nom et prénom').fill('Marie Dupont');
-  await form.getByLabel('E-mail').fill('marie@example.be');
-  await expect(page.locator('#demande pre')).toContainText('Mensuel : 1 380 € HT');
-  await form.getByRole('checkbox', { name: /J’accepte|J'accepte/ }).check();
-  await form.getByRole('button', { name: 'envoyer ma demande' }).click();
+  // 3. Clients : la ville est demandée pour une zone locale.
+  await pick(page, /Où sont vos clients/, /Ma ville/);
+  await form(page).getByLabel(/Quelles villes/).fill('Namur, Jambes');
+  await pick(page, /viennent-ils chez vous/, 'Oui');
+  await form(page).getByLabel('Combien de lieux ?').fill('1');
+  await pick(page, /fiche Google/, 'Oui');
+  await next(page);
+
+  // 4. Deux langues : on demande si le site est traduit.
+  await tick(page, /quelles langues/, 'Néerlandais');
+  await pick(page, /déjà traduit/, 'En partie');
+  await next(page);
+
+  // 5. Objectifs
+  await tick(page, /en priorité/, /ventes en ligne/);
+  await pick(page, /déjà travaillé votre référencement/, 'Jamais');
+  await next(page);
+
+  // 6. Concurrents (facultatif)
+  await form(page).getByLabel('Concurrent 1').fill('velos-namur.be');
+  await next(page);
+
+  // 7. Mots-clés
+  await pick(page, /liste de mots-clés/, /quelques idées/);
+  await form(page).getByLabel(/Que taperait un client/).fill('vélo électrique namur');
+  await next(page);
+
+  // 8. Contenus, publicité, délais
+  await pick(page, /Qui rédige/, /Vous rédigez pour moi/);
+  await pick(page, /publicité Google/, /ça m’intéresse/);
+  await pick(page, /Quand voulez-vous démarrer/, 'Dès que possible');
+  await next(page);
+
+  // 9. Coordonnées, avec le récapitulatif de ce qui sera envoyé.
+  await expect(stepTitle(page)).toHaveText('Vos coordonnées');
+  const recap = page.locator('#demande pre');
+  await expect(recap).toContainText('Type : Boutique en ligne (50 à 500 produits)');
+  await expect(recap).toContainText('Zone : Ma ville et alentours : Namur, Jambes');
+  await expect(recap).toContainText('Site déjà traduit : En partie');
+  await expect(recap).not.toContainText('À NOTER');
+  await expect(page.locator('#demande')).not.toContainText('€');
+
+  await form(page).getByLabel('Nom et prénom').fill('Marie Dupont');
+  await form(page).getByLabel('E-mail').fill('marie@example.be');
+  await form(page).getByRole('checkbox', { name: /J'accepte|J’accepte/ }).check();
+  await form(page).getByRole('button', { name: 'envoyer ma demande' }).click();
 
   await expect(page.getByRole('heading', { name: 'Demande envoyée. Merci !' })).toBeVisible();
 });
 
-test('les erreurs de saisie sont signalées sur le bon champ', async ({ page }) => {
+test("une étape incomplète bloque le passage et signale la réponse manquante", async ({ page }) => {
   await page.goto('/#demande');
-  const form = page.locator('#demande form');
-  await form.getByLabel('Nom et prénom').fill('Marie Dupont');
-  await form.getByLabel('E-mail').fill('pas-un-email');
-  await form.getByRole('button', { name: 'envoyer ma demande' }).click();
+  await next(page);
+  await expect(page.locator('#form-status')).toContainText('Quelques réponses manquent');
+  await expect(form(page)).toContainText('Indiquez qui a réalisé votre site.');
+  await expect(stepTitle(page)).toHaveText('Votre site');
 
-  await expect(page.locator('#form-status')).toContainText('Certains champs sont à corriger');
-  await expect(form.getByLabel('E-mail')).toHaveAttribute('aria-invalid', 'true');
-  await expect(form.getByLabel('E-mail')).toBeFocused();
+  await pick(page, /Qui a réalisé votre site/, /^capsule corp/);
+  await pick(page, /Quel type de site/, 'Site vitrine');
+  await next(page);
+  await expect(stepTitle(page)).toHaveText('Votre activité');
+
+  // Retour arrière : les réponses sont conservées.
+  await form(page).getByRole('button', { name: 'précédent' }).click();
+  await expect(form(page).getByRole('radio', { name: 'Site vitrine' })).toBeChecked();
 });
